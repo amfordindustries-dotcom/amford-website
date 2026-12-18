@@ -71,7 +71,7 @@ header .btn{padding:11px 22px;font-size:12px}
 
 <style>
 .hero{position:relative;height:100svh;min-height:640px;overflow:hidden;display:flex;align-items:flex-end}
-.hero .bg{position:absolute;inset:-4%;background:url(img/brown-leather.jpg) center 30%/cover;transform:scale(1.15);animation:kb 18s ease-out forwards;will-change:transform}
+.hero .bg{position:absolute;inset:-4%;background:url(img/hero.jpg) center 38%/cover;transform:scale(1.15);animation:kb 18s ease-out forwards;will-change:transform}
 @keyframes kb{to{transform:scale(1.02)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(13,13,13,.55),rgba(13,13,13,.15) 35%,rgba(13,13,13,.85) 78%,var(--k)),linear-gradient(90deg,rgba(13,13,13,.75),transparent 70%)}
 .hero .c{position:relative;z-index:2;padding-bottom:clamp(60px,10vh,110px);width:100%}
@@ -90,6 +90,7 @@ body.ready .hero .fade{opacity:1;transform:none}
 .scroll i::after{content:"";position:absolute;inset:0;background:var(--g);animation:drip 2.2s var(--ease) infinite}
 @keyframes drip{0%{transform:translateY(-100%)}100%{transform:translateY(100%)}}
 @media(max-width:700px){.scroll{display:none}}
+@media(min-width:901px){.hero .bg{inset:-4% -4% -4% 38%;background-position:center 40%}.hero{background:#1a120c}}
 </style>
 <section class="hero" id="top">
   <div class="bg" id="herobg"></div>
