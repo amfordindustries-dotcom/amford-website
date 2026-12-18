@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMFORD Industries</title>
+<meta name="claude:search" content="Website for AMFORD Industries, a quiet-luxury clothing brand that ships worldwide. Visitors browse the collection, read about the brand and send an order or quote request on WhatsApp. Black, ivory and antique-gold styling like a premium fashion house storefront.">
+<meta name="description" content="AMFORD Industries — premium clothing made in Pakistan, shipped worldwide. Style meets durability.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap">
+<style>
+:root{--black:#111;--ivory:#F2EDE3;--gold:#B69A70;--char:#393939;--sand:#D8CBB7;--bg:var(--ivory);--ink:var(--black);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;font-weight:300;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,50px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-block;padding:14px 30px;border:1px solid var(--gold);background:var(--gold);color:var(--black);text-decoration:none;font-weight:500;letter-spacing:.04em;cursor:pointer;font:inherit;font-weight:500}
+.btn.ghost{background:transparent;color:var(--ivory)}
+section{padding:88px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:9;background:var(--black);color:var(--ivory);border-bottom:1px solid #2a2a2a}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{font-family:"Cormorant Garamond",serif;font-size:26px;letter-spacing:.28em;text-decoration:none}
+.logo b{color:var(--gold);font-weight:500}
+nav{display:flex;gap:26px;font-size:15px}
+nav a{text-decoration:none;opacity:.85}nav a:hover{color:var(--gold);opacity:1}
+@media(max-width:760px){nav{display:none}}
+</style>
+<header><div class="wrap">
+  <a class="logo" href="#top">AMF<b>O</b>RD</a>
+  <nav><a href="#collection">Collection</a><a href="#about">About</a><a href="#shipping">Worldwide shipping</a><a href="#faq">FAQ</a><a href="#order">Order</a></nav>
+  <a class="btn" href="#order" style="padding:9px 18px">Order now</a>
+</div></header>
+
+<style>
+.hero{background:var(--black);color:var(--ivory);padding:0;min-height:calc(100svh - 68px);display:grid;grid-template-columns:1fr 1fr}
+.hero .txt{padding:clamp(40px,8vw,110px) clamp(20px,5vw,72px);display:flex;flex-direction:column;justify-content:center;gap:24px}
+.hero h1{font-size:clamp(46px,7vw,92px)}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{max-width:440px;color:#cfc8bb;font-size:18px;margin:0}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero .art{background:linear-gradient(160deg,#2b2925,#111 70%);position:relative;overflow:hidden;min-height:420px}
+.hero .art svg{position:absolute;inset:0;width:100%;height:100%}
+.facts{display:flex;gap:36px;flex-wrap:wrap;font-size:14px;color:var(--sand);border-top:1px solid #2e2e2e;padding-top:22px}
+.facts strong{display:block;font-family:"Cormorant Garamond",serif;font-size:28px;color:var(--ivory);font-weight:500}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero .art{min-height:340px;order:-1}}
+</style>
+<section class="hero" id="top">
+  <div class="txt">
+    <h1>Built for those who <em>set the standard.</em></h1>
+    <p>Old-money outerwear, leather and knitwear by AMFORD Industries — custom and premium design, crafted in Pakistan and delivered to your door anywhere in the world.</p>
+    <div class="cta"><a class="btn" href="#collection">Shop the collection</a><a class="btn ghost" href="#order">Request a quote</a></div>
+    <div class="facts"><div><strong>Worldwide</strong>Shipping to your country</div><div><strong>Made in</strong>Pakistan</div><div><strong>Direct</strong>Order on WhatsApp</div></div>
+  </div>
+  <div class="art" aria-label="AMFORD garment illustration">
+    <img src="img/brown-leather.jpg" alt="AMFORD signature distressed brown leather jacket" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+  </div>
+</section>
+
+<style>
+.strip{background:var(--gold);color:var(--black);padding:16px 0;font-size:15px;overflow:hidden}
+.strip .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+</style>
+<div class="strip"><div class="wrap"><span>Timeless style · Modern luxury</span><span>Custom and premium design</span><span>Worldwide shipping · Order on WhatsApp</span></div></div>
+
+<style>
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.head p{max-width:460px;margin:0;color:var(--char)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{font:inherit;font-size:15px;padding:10px 20px;min-height:44px;border:1px solid var(--char);background:transparent;color:var(--black);cursor:pointer}
+.filters button.on{background:var(--black);color:var(--ivory);border-color:var(--black)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px}
+.card{background:#fff;display:flex;flex-direction:column}
+.ph{aspect-ratio:3/4;position:relative;background:#1d1d1d;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.card:hover .ph img{transform:scale(1.04)}
+.ph span{position:absolute;top:12px;left:12px;background:var(--black);color:var(--gold);font-size:13px;padding:4px 10px}
+.card .info{padding:18px 18px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:24px}
+.card .cat{font-size:13px;color:#6b6b6b}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px}
+.card .price{font-size:15px;color:#6b6b6b}
+.card button{font:inherit;font-size:14px;padding:10px 16px;min-height:44px;background:var(--black);color:var(--ivory);border:0;cursor:pointer}
+.card button:hover{background:var(--gold);color:var(--black)}
+.note{font-size:13px;color:#6b6b6b;margin-top:22px}
+</style>
+<section id="collection"><div class="wrap">
+  <div class="head"><h2>The collection</h2><p>Leather jackets, tailored coats and knitwear in quiet-luxury tones — designed to be worn for years, not seasons.</p></div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Prices depend on size, fabric and customisation — tap Request price and we'll reply with a quote for your country.</p>
+</div></section>
+
+<style>
+.about{background:var(--black);color:var(--ivory)}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about p{color:#cfc8bb;font-size:17px}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#2e2e2e}
+.pillars div{background:var(--black);padding:28px}
+.pillars h3{font-size:26px;color:var(--gold);margin-bottom:8px}
+.pillars p{margin:0;font-size:15px}
+@media(max-width:820px){.about .wrap{grid-template-columns:1fr}}
+</style>
+<section class="about" id="about"><div class="wrap">
+  <div>
+    <h2>Built to be worn, <br>made to last.</h2>
+    <p>AMFORD Industries makes clothing for people who want quality without noise. Every piece starts with fabric we choose ourselves, is cut and stitched by skilled craftspeople in Pakistan, and is checked by hand before it leaves our workshop.</p>
+    <p>We sell directly to you — no middlemen — so you get premium quality at an honest price, wherever you live.</p>
+  </div>
+  <div class="pillars">
+    <div><h3>Fabric</h3><p>Selected cottons, linens and blends that hold their shape.</p></div>
+    <div><h3>Stitching</h3><p>Reinforced seams and clean finishing inside and out.</p></div>
+    <div><h3>Fit</h3><p>Modern, relaxed cuts. Custom sizes on request.</p></div>
+    <div><h3>Custom</h3><p>Made-to-order designs and sizes on request.</p></div>
+  </div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:44px}
+.step{border-top:2px solid var(--gold);padding-top:18px}
+.step b{font-family:"Cormorant Garamond",serif;font-size:40px;color:var(--gold);font-weight:500;display:block;line-height:1}
+.step h3{font-size:24px;margin:8px 0}
+.step p{margin:0;color:var(--char);font-size:15px}
+.ship{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--sand);margin-top:56px}
+.ship div{background:var(--ivory);padding:24px}
+.ship strong{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:500;display:block}
+@media(max-width:820px){.steps{grid-template-columns:1fr 1fr}.ship{grid-template-columns:1fr}}
+</style>
+<section id="shipping"><div class="wrap">
+  <div class="head"><h2>Ordering from abroad is simple</h2><p>Order in minutes on WhatsApp. We confirm your size, price and shipping before you pay.</p></div>
+  <div class="steps">
+    <div class="step"><b>1</b><h3>Choose</h3><p>Pick your pieces from the collection.</p></div>
+    <div class="step"><b>2</b><h3>Message</h3><p>Send your order on WhatsApp or the form below.</p></div>
+    <div class="step"><b>3</b><h3>Confirm</h3><p>We confirm size, total and delivery time.</p></div>
+    <div class="step"><b>4</b><h3>Receive</h3><p>Tracked delivery to your door.</p></div>
+  </div>
+  <div class="ship">
+    <div><strong>UK · Europe</strong>Delivery in about 7–12 working days</div>
+    <div><strong>USA · Canada</strong>Delivery in about 8–14 working days</div>
+    <div><strong>Gulf · Asia</strong>Delivery in about 5–10 working days</div>
+  </div>
+  <p class="note">Delivery times are estimates — please confirm with AMFORD before going live.</p>
+</div></section>
+
+<style>
+.faq{background:var(--sand)}
+.faq details{border-bottom:1px solid var(--char);padding:20px 0}
+.faq summary{font-family:"Cormorant Garamond",serif;font-size:24px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";color:var(--char)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:12px 0 0;max-width:720px;color:var(--char)}
+.faq .list{max-width:860px}
+</style>
+<section class="faq" id="faq"><div class="wrap">
+  <h2 style="margin-bottom:28px">Questions</h2>
+  <div class="list">
+    <details><summary>Do you ship to my country?</summary><p>Yes. AMFORD ships worldwide. Tell us your country on WhatsApp and we'll confirm the shipping cost and delivery time before you pay.</p></details>
+    <details><summary>How do I pay?</summary><p>After we confirm your order, we send secure payment options such as bank transfer or an international payment link.</p></details>
+    <details><summary>How do I choose my size?</summary><p>Send us your height and usual size, or your chest and length measurements, and we'll recommend the right fit. Custom sizes are available.</p></details>
+    <details><summary>Do you take bulk or wholesale orders?</summary><p>Yes. Boutiques and resellers can request wholesale pricing through the form below.</p></details>
+    <details><summary>Can I return or exchange?</summary><p>If something isn't right, message us on WhatsApp after delivery and we'll help you with an exchange.</p></details>
+  </div>
+</div></section>
+
+<style>
+.order{background:var(--black);color:var(--ivory)}
+.order .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:60px}
+.order p{color:#cfc8bb}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--sand)}
+form .full{grid-column:1/-1}
+input,select,textarea{font:inherit;font-size:16px;padding:13px 14px;background:#1c1c1c;border:1px solid #3a3a3a;color:var(--ivory)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+textarea{min-height:110px;resize:vertical}
+.contact{display:flex;flex-direction:column;gap:12px;margin-top:28px;font-size:16px}
+.contact a{color:var(--gold)}
+#msg{font-size:14px;color:var(--gold);min-height:20px}
+@media(max-width:820px){.order .wrap{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+</style>
+<section class="order" id="order"><div class="wrap">
+  <div>
+    <h2>Place an order or <br>request a quote</h2>
+    <p>Fill in the form and it opens WhatsApp with your order ready to send. We usually reply within a few hours.</p>
+    <div class="contact">
+      <div>WhatsApp: <a id="wa" href="#">+92 300 0000000</a></div>
+      <div>Email: <a href="mailto:info@amfordindustries.com">info@amfordindustries.com</a></div>
+      <div>Instagram: <a href="https://www.instagram.com/amford.industries/">@amford.industries</a></div>
+    </div>
+  </div>
+  <form id="f">
+    <label>Full name<input id="n" required autocomplete="name"></label>
+    <label>Country<input id="c" required autocomplete="country-name"></label>
+    <label class="full">Product<select id="p"></select></label>
+    <label>Size<select id="s"><option>XS</option><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option><option>Custom</option></select></label>
+    <label>Quantity<input id="q" type="number" min="1" value="1"></label>
+    <label class="full">Notes<textarea id="m" placeholder="Colour, measurements, delivery address or wholesale details"></textarea></label>
+    <div class="full"><button class="btn" type="submit">Send order on WhatsApp</button><p id="msg"></p></div>
+  </form>
+</div></section>
+
+<style>
+footer{background:#0b0b0b;color:#8f8a80;padding:40px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+</style>
+<footer><div class="wrap">
+  <a class="logo" href="#top" style="color:var(--ivory)">AMF<b>O</b>RD</a>
+  <span>© 2026 AMFORD Industries · Made in Pakistan · Shipped worldwide</span>
+</div></footer>
+
+<script>
+{
+const WA = "923000000000"; // replace with real WhatsApp number (country code, no +)
+const P = [
+  {n:"Signature Distressed Brown Leather Jacket",c:"Leather",i:"brown-leather",d:"Full-grain leather, aged patina"},
+  {n:"Heritage Distressed Leather Bomber",c:"Leather",i:"heritage-bomber",d:"Storm flap, dual chest pockets"},
+  {n:"Vintage-Brown Leather Jacket",c:"Leather",i:"vintage-jacket",d:"Weather-ready, aged patina"},
+  {n:"Luxury Leather Coat",c:"Leather",i:"leather-coat",d:"Heritage styling, refined tailoring"},
+  {n:"Asymmetric Leather Jacket",c:"Leather",i:"leather-wrap",d:"Black leather, wrap front"},
+  {n:"Signature Navy Wool Coat",c:"Outerwear",i:"navy-coat",d:"Tailored wool, quiet luxury"},
+  {n:"Burgundy Long Coat",c:"Outerwear",i:"burgundy-coat",d:"Refined wool texture"},
+  {n:"Quilted Puffer Jacket",c:"Outerwear",i:"puffer",d:"Cold-weather warmth, sharp silhouette"},
+  {n:"Ladies Winter Coat",c:"Outerwear",i:"trench",d:"Longline cut, belted waist"},
+  {n:"Premium Tennis Knit Sweater",c:"Knitwear",i:"tennis-knit",d:"Cream knit, green and navy trims"},
+  {n:"Winter Knit Polo — Olive",c:"Knitwear",i:"olive-polo",d:"Heavyweight cable knit, gold AF emblem"},
+  {n:"Riviera Stripe Polo",c:"Knitwear",i:"stripe-polo",d:"Ivory knit, olive stripe"},
+  {n:"Club Knit Polo",c:"Knitwear",i:"club-polo",d:"Sand knit, olive trims"},
+  {n:"Signature Varsity Knit Polo",c:"Knitwear",i:"varsity-polo",d:"Navy and red tipping, engraved buttons"},
+  {n:"Sovereign Minimalist Hoodie",c:"Essentials",i:"hoodie",d:"Ultra-heavyweight cotton, tonal branding"},
+  {n:"Cotton-Blend Jersey Robe",c:"Essentials",i:"robe",d:"Shawl collar, ivory piping · Blue / White"}
+];
+const grid = document.getElementById('grid'), fl = document.getElementById('filters'), sel = document.getElementById('p');
+const cats = ["All","Leather","Outerwear","Knitwear","Essentials"];
+let cur = "All";
+function draw(){
+  grid.innerHTML = P.filter(x=>cur==="All"||x.c===cur).map(x=>`
+  <article class="card"><div class="ph"><span>${x.c}</span><img src="img/${x.i}.jpg" alt="${x.n}" loading="lazy"></div>
+  <div class="info"><h3>${x.n}</h3><div class="cat">${x.d}</div>
+  <div class="row"><span class="price">Price on request</span><button data-n="${x.n}">Request price</button></div></div></article>`).join('');
+}
+fl.innerHTML = cats.map(c=>`<button class="${c===cur?'on':''}">${c}</button>`).join('');
+fl.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;cur=e.target.textContent;[...fl.children].forEach(b=>b.classList.toggle('on',b===e.target));draw()});
+grid.addEventListener('click',e=>{const n=e.target.dataset?.n;if(!n)return;sel.value=n;document.getElementById('order').scrollIntoView();document.getElementById('n').focus()});
+sel.innerHTML = P.map(x=>`<option>${x.n}</option>`).join('') + '<option>Wholesale / bulk order</option>';
+draw();
+document.getElementById('wa').href = 'https://wa.me/'+WA;
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v = id => document.getElementById(id).value;
+  const t = `Hello AMFORD, I'd like to order:\nProduct: ${v('p')}\nSize: ${v('s')}\nQuantity: ${v('q')}\nName: ${v('n')}\nCountry: ${v('c')}\nNotes: ${v('m')}`;
+  const url = 'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+  const w = window.open(url,'_blank');
+  document.getElementById('msg').textContent = w ? 'WhatsApp opened with your order.' : 'Tap here if WhatsApp did not open: ';
+  if(!w){const a=document.createElement('a');a.href=url;a.textContent='Open WhatsApp';a.style.color='inherit';document.getElementById('msg').append(a)}
+});
+}
+</script>
+</body>
+</html>
