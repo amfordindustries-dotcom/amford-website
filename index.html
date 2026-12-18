@@ -170,14 +170,14 @@ body.ready .hero .fade{opacity:1;transform:none}
 .card .in2{padding-top:18px;display:flex;justify-content:space-between;gap:14px}
 .card h3{font-size:25px;line-height:1.1}
 .card .d{font-size:14px;color:var(--mute);margin-top:6px}
-.card .n{font-family:"Cormorant Garamond",serif;font-size:18px;color:var(--g);flex:none}
+.card .n{font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--g);flex:none}
 @media(hover:none){.ph button{transform:none;opacity:.95}}
 .note{font-size:13px;color:var(--mute);margin-top:44px;text-align:center}
 </style>
 <section id="collection"><div class="wrap">
   <div class="ch rv"><div><div class="eyebrow">THE ARCHIVE</div><h2 style="margin-top:20px">The <em>collection</em></h2></div><div class="filters" id="filters"></div></div>
   <div class="grid" id="grid"></div>
-  <p class="note">Every piece is priced on request by size, fabric and customisation — tap any product for a quote to your country.</p>
+  <p class="note">Prices in USD. Shipping is confirmed for your country on WhatsApp. Custom sizes and designs are quoted separately.</p>
 </div></section>
 
 <style>
@@ -319,22 +319,22 @@ footer .row a{text-decoration:none}footer .row a:hover{color:var(--g)}
 {
 const WA = "923206048424"; // AMFORD WhatsApp number: country code + number, no + or spaces
 const P = [
-  {n:"Signature Distressed Brown Leather Jacket",c:"Leather",i:"brown-leather",d:"Full-grain leather, aged patina"},
-  {n:"Heritage Distressed Leather Bomber",c:"Leather",i:"heritage-bomber",d:"Storm flap, dual chest pockets"},
-  {n:"Vintage-Brown Leather Jacket",c:"Leather",i:"vintage-jacket",d:"Weather-ready, aged patina"},
-  {n:"Luxury Leather Coat",c:"Leather",i:"leather-coat",d:"Heritage styling, refined tailoring"},
-  {n:"Asymmetric Leather Jacket",c:"Leather",i:"leather-wrap",d:"Black leather, wrap front"},
-  {n:"Signature Navy Wool Coat",c:"Outerwear",i:"navy-coat",d:"Tailored wool, quiet luxury"},
-  {n:"Burgundy Long Coat",c:"Outerwear",i:"burgundy-coat",d:"Refined wool texture"},
-  {n:"Quilted Puffer Jacket",c:"Outerwear",i:"puffer",d:"Cold-weather warmth, sharp silhouette"},
-  {n:"Ladies Winter Coat",c:"Outerwear",i:"trench",d:"Longline cut, belted waist"},
-  {n:"Premium Tennis Knit Sweater",c:"Knitwear",i:"tennis-knit",d:"Cream knit, green and navy trims"},
-  {n:"Winter Knit Polo — Olive",c:"Knitwear",i:"olive-polo",d:"Heavyweight cable knit, gold AF emblem"},
-  {n:"Riviera Stripe Polo",c:"Knitwear",i:"stripe-polo",d:"Ivory knit, olive stripe"},
-  {n:"Club Knit Polo",c:"Knitwear",i:"club-polo",d:"Sand knit, olive trims"},
-  {n:"Signature Varsity Knit Polo",c:"Knitwear",i:"varsity-polo",d:"Navy and red tipping, engraved buttons"},
-  {n:"Sovereign Minimalist Hoodie",c:"Essentials",i:"hoodie",d:"Ultra-heavyweight cotton, tonal branding"},
-  {n:"Cotton-Blend Jersey Robe",c:"Essentials",i:"robe",d:"Shawl collar, ivory piping · Blue / White"}
+  {n:"Signature Distressed Brown Leather Jacket",c:"Leather",i:"brown-leather",p:800,d:"Full-grain leather, aged patina"},
+  {n:"Heritage Distressed Leather Bomber",c:"Leather",i:"heritage-bomber",p:1330,d:"Storm flap, dual chest pockets"},
+  {n:"Vintage-Brown Leather Jacket",c:"Leather",i:"vintage-jacket",p:1666,d:"Weather-ready, aged patina"},
+  {n:"Luxury Leather Coat",c:"Leather",i:"leather-coat",p:999,d:"Heritage styling, refined tailoring"},
+  {n:"Asymmetric Leather Jacket",c:"Leather",i:"leather-wrap",p:200,d:"Black leather, wrap front"},
+  {n:"Signature Navy Wool Coat",c:"Outerwear",i:"navy-coat",p:300,d:"Tailored wool, quiet luxury"},
+  {n:"Burgundy Long Coat",c:"Outerwear",i:"burgundy-coat",p:800,d:"Refined wool texture"},
+  {n:"Quilted Puffer Jacket",c:"Outerwear",i:"puffer",p:500,d:"Cold-weather warmth, sharp silhouette"},
+  {n:"Ladies Winter Coat",c:"Outerwear",i:"trench",p:400,d:"Longline cut, belted waist"},
+  {n:"Premium Tennis Knit Sweater",c:"Knitwear",i:"tennis-knit",p:333,d:"Cream knit, green and navy trims"},
+  {n:"Winter Knit Polo — Olive",c:"Knitwear",i:"olive-polo",p:200,d:"Heavyweight cable knit, gold AF emblem"},
+  {n:"Riviera Stripe Polo",c:"Knitwear",i:"stripe-polo",p:150,d:"Ivory knit, olive stripe"},
+  {n:"Club Knit Polo",c:"Knitwear",i:"club-polo",p:150,d:"Sand knit, olive trims"},
+  {n:"Signature Varsity Knit Polo",c:"Knitwear",i:"varsity-polo",p:150,d:"Navy and red tipping, engraved buttons"},
+  {n:"Sovereign Minimalist Hoodie",c:"Essentials",i:"hoodie",p:666,d:"Ultra-heavyweight cotton, tonal branding"},
+  {n:"Cotton-Blend Jersey Robe",c:"Essentials",i:"robe",p:222,d:"Shawl collar, ivory piping · Blue / White"}
 ];
 const $ = id => document.getElementById(id);
 const grid=$('grid'), fl=$('filters'), sel=$('p');
@@ -355,8 +355,8 @@ document.querySelectorAll('.tile').forEach((t,i)=>t.querySelector('.im').style.t
 function draw(){
   const list=P.filter(x=>cur==="All"||x.c===cur);
   grid.innerHTML=list.map((x,k)=>`
-  <article class="card"><div class="ph"><span class="tag">${x.c.toUpperCase()}</span><img src="img/${x.i}.jpg" alt="${x.n}" loading="lazy"><button data-n="${x.n}">REQUEST PRICE</button></div>
-  <div class="in2"><div><h3>${x.n}</h3><div class="d">${x.d}</div></div><span class="n">${String(k+1).padStart(2,'0')}</span></div></article>`).join('');
+  <article class="card"><div class="ph"><span class="tag">${x.c.toUpperCase()}</span><img src="img/${x.i}.jpg" alt="${x.n}" loading="lazy"><button data-n="${x.n}">ORDER NOW</button></div>
+  <div class="in2"><div><h3>${x.n}</h3><div class="d">${x.d}</div></div><span class="n">$${x.p.toLocaleString('en-US')}</span></div></article>`).join('');
   grid.querySelectorAll('.card').forEach((c,k)=>{c.style.transitionDelay=(k%4)*.09+'s';io.observe(c)});
 }
 function setCat(c){cur=c;[...fl.children].forEach(b=>b.classList.toggle('on',b.textContent===c.toUpperCase()));draw()}
@@ -364,7 +364,7 @@ fl.innerHTML=cats.map(c=>`<button class="${c===cur?'on':''}">${c.toUpperCase()}<
 fl.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;setCat(cats.find(c=>c.toUpperCase()===e.target.textContent))});
 document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>setCat(t.dataset.cat)));
 grid.addEventListener('click',e=>{const n=e.target.dataset?.n;if(!n)return;sel.value=n;$('order').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('n').focus({preventScroll:true}),900)});
-sel.innerHTML=P.map(x=>`<option>${x.n}</option>`).join('')+'<option>Custom design</option><option>Wholesale / bulk order</option>';
+sel.innerHTML=P.map(x=>`<option value="${x.n}">${x.n} — $${x.p}</option>`).join('')+'<option>Custom design</option><option>Wholesale / bulk order</option>';
 draw();
 
 const man=$('manifesto');
@@ -390,7 +390,7 @@ $('wa').href='https://wa.me/'+WA;
 $('f').addEventListener('submit',e=>{
   e.preventDefault();
   const v=id=>$(id).value;
-  const t=`Hello AMFORD, I'd like to order:\nPiece: ${v('p')}\nSize: ${v('s')}\nQuantity: ${v('q')}\nName: ${v('n')}\nCountry: ${v('c')}\nNotes: ${v('m')}`;
+  const t=`Hello AMFORD, I'd like to order:\nPiece: ${v('p')}${(P.find(x=>x.n===v('p'))||{}).p?' ($'+P.find(x=>x.n===v('p')).p+')':''}\nSize: ${v('s')}\nQuantity: ${v('q')}\nName: ${v('n')}\nCountry: ${v('c')}\nNotes: ${v('m')}`;
   const url='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
   const w=window.open(url,'_blank');
   const m=$('msg'); m.textContent=w?'WhatsApp opened with your order.':'';
