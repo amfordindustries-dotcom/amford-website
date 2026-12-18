@@ -56,8 +56,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .logo b{color:var(--g);font-weight:400}
 .logo{display:flex;flex-direction:column;align-items:center;line-height:1}
 .logo small{font-family:Jost,sans-serif;font-size:10px;letter-spacing:.32em;color:var(--g);margin-top:6px;padding-left:.32em;white-space:nowrap}
-nav{display:flex;gap:34px;font-size:13px;letter-spacing:.2em}
-nav a{text-decoration:none;position:relative;padding:6px 0;opacity:.85}
+nav{display:flex;gap:34px;font-size:14px;font-weight:500;letter-spacing:.18em}
+nav a{text-decoration:none;position:relative;padding:6px 0;color:var(--iv);text-shadow:0 1px 8px rgba(0,0,0,.6)}
 nav a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--g);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
 nav a:hover::after{transform:scaleX(1);transform-origin:left}
 header .btn{padding:11px 22px;font-size:12px}
@@ -71,7 +71,7 @@ header .btn{padding:11px 22px;font-size:12px}
 
 <style>
 .hero{position:relative;height:100svh;min-height:640px;overflow:hidden;display:flex;align-items:flex-end}
-.hero .bg{position:absolute;inset:-4%;background:url(img/hero.jpg) center 38%/cover;transform:scale(1.15);animation:kb 18s ease-out forwards;will-change:transform}
+.hero .bg{position:absolute;inset:-4%;background:url(img/hero.jpg) center 30%/cover;transform:scale(1.15);animation:kb 18s ease-out forwards;will-change:transform}
 @keyframes kb{to{transform:scale(1.02)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(13,13,13,.55),rgba(13,13,13,.15) 35%,rgba(13,13,13,.85) 78%,var(--k)),linear-gradient(90deg,rgba(13,13,13,.75),transparent 70%)}
 .hero .c{position:relative;z-index:2;padding-bottom:clamp(60px,10vh,110px);width:100%}
