@@ -157,6 +157,9 @@ body.ready .hero .fade{opacity:1;transform:none}
 <style>
 #collection{padding:clamp(90px,12vw,160px) 0}
 .ch{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.ctrl{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.cur{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.2em;color:var(--g);text-transform:uppercase}
+.cur select{font:400 15px Jost,sans-serif;min-height:44px;padding:0 14px;background:var(--k);color:var(--iv);border:1px solid rgba(182,154,112,.4);border-radius:999px;cursor:pointer}
 .filters{display:flex;gap:6px;flex-wrap:wrap;border:1px solid rgba(182,154,112,.25);padding:6px;border-radius:999px}
 .filters button{font:400 13px Jost,sans-serif;letter-spacing:.14em;padding:10px 20px;min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--iv);cursor:pointer;transition:.4s var(--ease)}
 .filters button.on{background:var(--g);color:var(--k)}
@@ -178,9 +181,9 @@ body.ready .hero .fade{opacity:1;transform:none}
 .note{font-size:13px;color:var(--mute);margin-top:44px;text-align:center}
 </style>
 <section id="collection"><div class="wrap">
-  <div class="ch rv"><div><div class="eyebrow">THE ARCHIVE</div><h2 style="margin-top:20px">The <em>collection</em></h2></div><div class="filters" id="filters"></div></div>
+  <div class="ch rv"><div><div class="eyebrow">THE ARCHIVE</div><h2 style="margin-top:20px">The <em>collection</em></h2></div><div class="ctrl"><div class="filters" id="filters"></div><label class="cur">Currency<select id="cur"></select></label></div></div>
   <div class="grid" id="grid"></div>
-  <p class="note">Prices in USD. Shipping is confirmed for your country on WhatsApp. Custom sizes and designs are quoted separately.</p>
+  <p class="note">Choose your currency above. Prices in other currencies are approximate conversions from USD; your exact price and shipping are confirmed on WhatsApp. Custom sizes and designs are quoted separately.</p>
 </div></section>
 
 <style>
@@ -364,6 +367,13 @@ const P = [
   {n:"Cotton-Blend Jersey Robe",c:"Essentials",i:"robe",l:"Ultra-soft premium cotton-blend jersey with an elegant shawl collar, ivory piping, tailored waist belt and gold-tone AMFORD embroidery. Colours: blue / white.",p:222,d:"Shawl collar, ivory piping · Blue / White"}
 ];
 const $ = id => document.getElementById(id);
+// currency
+const CX={USD:{r:1,s:"$",n:"US Dollar"},PKR:{r:279,s:"Rs ",n:"Pakistani Rupee"},GBP:{r:0.77,s:"£",n:"British Pound"},EUR:{r:0.92,s:"€",n:"Euro"},AED:{r:3.6725,s:"AED ",n:"UAE Dirham"}};
+let CUR="USD";
+try{CUR=localStorage.getItem('amf-cur')||''}catch(e){}
+if(!CX[CUR]){const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');CUR=tz==='Asia/Karachi'?'PKR':tz==='Europe/London'?'GBP':/^Europe\//.test(tz)?'EUR':/Dubai|Muscat|Qatar|Riyadh|Bahrain|Kuwait/.test(tz)?'AED':'USD'}
+function fmt(p){const c=CX[CUR],v=p*c.r;const r=CUR==='PKR'?Math.round(v/100)*100:CUR==='USD'?p:Math.round(v);return c.s+r.toLocaleString('en-US')}
+
 const grid=$('grid'), fl=$('filters'), sel=$('p');
 const cats=["All","Leather","Outerwear","Knitwear","Essentials"];
 let cur="All";
@@ -383,7 +393,7 @@ function draw(){
   const list=P.filter(x=>cur==="All"||x.c===cur);
   grid.innerHTML=list.map((x,k)=>`
   <article class="card"><div class="ph"><span class="tag">${x.c.toUpperCase()}</span><img src="img/${x.i}.jpg?v=${V}" alt="${x.n}" loading="lazy"><button data-n="${x.n}">ORDER NOW</button></div>
-  <div class="in2"><div><h3>${x.n}</h3><div class="d">${x.d}</div></div><span class="n">$${x.p.toLocaleString('en-US')}</span></div></article>`).join('');
+  <div class="in2"><div><h3>${x.n}</h3><div class="d">${x.d}</div></div><span class="n">${fmt(x.p)}</span></div></article>`).join('');
   grid.querySelectorAll('.card').forEach((c,k)=>{c.style.transitionDelay=(k%4)*.09+'s';io.observe(c)});
 }
 function setCat(c){cur=c;[...fl.children].forEach(b=>b.classList.toggle('on',b.textContent===c.toUpperCase()));draw()}
@@ -394,15 +404,17 @@ document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>set
 // product popup
 const sizes=["XS","S","M","L","XL","XXL","Custom"]; let curP=null, curS="M";
 const pm=$('pm');
-function waLink(){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(`Hello AMFORD, I'd like to order:\nPiece: ${curP.n} ($${curP.p})\nSize: ${curS}\nQuantity: 1`)}
-function openP(n){curP=P.find(x=>x.n===n);if(!curP)return;$('pmi').src='img/'+curP.i+'.jpg?v='+V;$('pmi').alt=curP.n;$('pmc').textContent=curP.c.toUpperCase();$('pmn').textContent=curP.n;$('pmp').textContent='$'+curP.p.toLocaleString('en-US');$('pml').textContent=curP.l;
+function waLink(){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(`Hello AMFORD, I'd like to order:\nPiece: ${curP.n} (${fmt(curP.p)}${CUR==='USD'?'':' / $'+curP.p})\nSize: ${curS}\nQuantity: 1`)}
+function openP(n){curP=P.find(x=>x.n===n);if(!curP)return;$('pmi').src='img/'+curP.i+'.jpg?v='+V;$('pmi').alt=curP.n;$('pmc').textContent=curP.c.toUpperCase();$('pmn').textContent=curP.n;$('pmp').textContent=fmt(curP.p);$('pml').textContent=curP.l;
  $('pms').innerHTML=sizes.map(z=>`<button class="${z===curS?'on':''}">${z}</button>`).join('');$('pmw').href=waLink();pm.classList.add('on');document.body.style.overflow='hidden'}
 function closeP(){pm.classList.remove('on');document.body.style.overflow=''}
 $('pms').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;curS=e.target.textContent;[...$('pms').children].forEach(b=>b.classList.toggle('on',b===e.target));$('pmw').href=waLink()});
 $('pmx').addEventListener('click',closeP);pm.addEventListener('click',e=>{if(e.target===pm)closeP()});addEventListener('keydown',e=>{if(e.key==='Escape')closeP()});
 grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;openP(c.querySelector('[data-n]').dataset.n)});
-sel.innerHTML=P.map(x=>`<option value="${x.n}">${x.n} — $${x.p}</option>`).join('')+'<option>Custom design</option><option>Wholesale / bulk order</option>';
+sel.innerHTML=P.map(x=>`<option value="${x.n}">${x.n} — ${fmt(x.p)}</option>`).join('')+'<option>Custom design</option><option>Wholesale / bulk order</option>';
 draw();
+const cs=$('cur');cs.innerHTML=Object.keys(CX).map(k=>`<option value="${k}">${k} — ${CX[k].n}</option>`).join('');cs.value=CUR;
+cs.addEventListener('change',()=>{CUR=cs.value;try{localStorage.setItem('amf-cur',CUR)}catch(e){}draw();const sv=sel.value;sel.innerHTML=P.map(x=>`<option value="${x.n}">${x.n} — ${fmt(x.p)}</option>`).join('')+'<option>Custom design</option><option>Wholesale / bulk order</option>';sel.value=sv});
 
 const man=$('manifesto');
 man.innerHTML=man.innerHTML.replace(/(<span class="g">[^<]+<\/span>)|([^\s<]+)/g,(m,a,b)=>a?a:`<span>${b}</span>`);
