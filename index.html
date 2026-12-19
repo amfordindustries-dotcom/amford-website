@@ -12,6 +12,7 @@
 :root{--k:#0d0d0d;--k2:#111;--iv:#F2EDE3;--g:#B69A70;--g2:#d4bc92;--ch:#393939;--sa:#D8CBB7;--mute:#a8a093;color-scheme:dark;--ease:cubic-bezier(.19,1,.22,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:116px}
+@media(max-width:860px){html{scroll-padding-top:160px}}
 body{margin:0;background:var(--k);color:var(--iv);font:16px/1.65 Jost,system-ui,sans-serif;font-weight:300;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-height:1.02;margin:0}
 h2{font-size:clamp(40px,6vw,76px)}
@@ -29,6 +30,36 @@ img{display:block;max-width:100%}
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
 .rv.in{opacity:1;transform:none}
 .grain{pointer-events:none;position:fixed;inset:0;z-index:100;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* mobile fixes + menu */
+@media(max-width:700px){.hm{display:none}}
+#mb{display:none;width:46px;height:46px;border:1px solid rgba(242,237,227,.35);background:rgba(13,13,13,.5);border-radius:50%;cursor:pointer;position:relative;flex:none}
+#mb i{position:absolute;left:13px;right:13px;height:1.5px;background:var(--iv);transition:transform .45s var(--ease),opacity .3s}
+#mb i:nth-child(1){top:17px}#mb i:nth-child(2){top:22.5px}#mb i:nth-child(3){top:28px}
+body.mopen #mb i:nth-child(1){transform:translateY(5.5px) rotate(45deg)}body.mopen #mb i:nth-child(2){opacity:0}body.mopen #mb i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+#mnav{position:fixed;inset:0;z-index:49;background:rgba(10,10,10,.97);backdrop-filter:blur(12px);display:flex;flex-direction:column;justify-content:center;padding:130px 28px 40px;gap:6px;clip-path:circle(0 at calc(100% - 44px) 70px);transition:clip-path .8s var(--ease);pointer-events:none}
+body.mopen #mnav{clip-path:circle(150% at calc(100% - 44px) 70px);pointer-events:auto}
+#mnav a{font-family:"Cormorant Garamond",serif;font-size:clamp(34px,9vw,48px);color:var(--iv);text-decoration:none;padding:6px 0;border-bottom:1px solid rgba(182,154,112,.18);opacity:0;transform:translateY(20px);transition:opacity .5s,transform .6s var(--ease)}
+#mnav a small{font-family:Jost,sans-serif;font-size:12px;letter-spacing:.24em;color:var(--g);margin-right:14px;vertical-align:middle}
+body.mopen #mnav a{opacity:1;transform:none}
+#mnav .foot{margin-top:26px;font-size:14px;color:var(--mute);opacity:0;transition:opacity .5s .5s}
+body.mopen #mnav .foot{opacity:1}
+@media(max-width:860px){#mb{display:block}header .btn{display:none}}
+@media(max-width:700px){
+ .hero{height:auto;min-height:100svh;padding-top:190px;align-items:flex-end}
+ .hero .c{padding-bottom:44px}
+ .hero h1{font-size:clamp(42px,12.5vw,62px);line-height:1.04}
+ .hero .row{margin-top:22px}
+ .hero p{font-size:16px}
+ .eyebrow{font-size:11px;letter-spacing:.2em;gap:10px}
+ .eyebrow::before{width:22px}
+ .logo{font-size:21px}
+ .logo small{font-size:8.5px}
+ header .wrap{height:70px}
+ h2{font-size:clamp(34px,9.5vw,46px);line-height:1.08}
+ #news{font-size:11px;letter-spacing:.12em}
+ #news .lab{padding:0 12px}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#loader{display:none}}
 </style>
 </head>
@@ -61,7 +92,12 @@ nav a{text-decoration:none;position:relative;padding:6px 0;color:var(--iv);text-
 nav a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--g);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
 nav a:hover::after{transform:scaleX(1);transform-origin:left}
 header .btn{padding:11px 22px;font-size:12px}
-@media(max-width:860px){nav{display:none}}
+@media(max-width:860px){
+ header .wrap{flex-wrap:wrap;height:auto!important;padding-top:10px}
+ header nav{display:flex;order:3;width:calc(100% + 2*clamp(20px,4vw,48px));margin:8px calc(-1*clamp(20px,4vw,48px)) 0;padding:12px clamp(20px,4vw,48px);overflow-x:auto;gap:22px;font-size:12px;letter-spacing:.16em;white-space:nowrap;background:rgba(13,13,13,.88);backdrop-filter:blur(10px);border-top:1px solid rgba(182,154,112,.2);scrollbar-width:none}
+ header nav::-webkit-scrollbar{display:none}
+ header nav a{flex:none;padding:4px 0}
+}
 </style>
 <style>
 #news{position:fixed;top:0;left:0;right:0;z-index:55;height:36px;background:var(--g);color:var(--k);overflow:hidden;display:flex;align-items:center;font-size:12.5px;letter-spacing:.16em;font-weight:500}
@@ -79,9 +115,11 @@ header{top:36px!important}
 <div id="prog"></div>
 <header id="hd"><div class="wrap">
   <a class="logo" href="#top"><span>AMF<b>O</b>RD</span><small>BY AMMAD GILLANI</small></a>
-  <nav><a href="#collection">COLLECTION</a><a href="#house">THE HOUSE</a><a href="#ceo">OUR CEO</a><a href="#shipping">SHIPPING</a><a href="#faq">FAQ</a></nav>
+  <nav><a href="#collection">COLLECTION</a><a href="#pakistan">PAKISTAN</a><a href="#house">THE HOUSE</a><a href="#ceo">OUR CEO</a><a href="#shipping">SHIPPING</a><a href="#faq">FAQ</a></nav>
   <a class="btn" href="#order">ORDER</a>
+  <button id="mb" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
 </div></header>
+<nav id="mnav" aria-label="Mobile menu"><a href="#collection" style="transition-delay:0.15s"><small>01</small>Collection</a><a href="#pakistan" style="transition-delay:0.21s"><small>02</small>Pakistan Edition</a><a href="#ceo" style="transition-delay:0.27s"><small>03</small>Our CEO</a><a href="#house" style="transition-delay:0.33s"><small>04</small>The House</a><a href="#shipping" style="transition-delay:0.39s"><small>05</small>Shipping</a><a href="#faq" style="transition-delay:0.45s"><small>06</small>FAQ</a><a href="#order" style="transition-delay:0.51s"><small>07</small>Order now</a><div class="foot">WhatsApp +92 320 6048424 · amfordindustries@gmail.com</div></nav>
 
 <style>
 .hero{position:relative;height:100svh;min-height:640px;overflow:hidden;display:flex;align-items:flex-end}
@@ -109,7 +147,7 @@ body.ready .hero .fade{opacity:1;transform:none}
 <section class="hero" id="top">
   <div class="bg" id="herobg"></div>
   <div class="c wrap">
-    <div class="eyebrow fade">AMFORD INDUSTRIES · EST. PAKISTAN</div>
+    <div class="eyebrow fade">AMFORD INDUSTRIES<span class="hm">&nbsp;· EST. PAKISTAN</span></div>
     <h1><span class="ln"><span>Built for</span></span><span class="ln"><span>those who</span></span><span class="ln"><span><em>set the standard.</em></span></span></h1>
     <div class="row fade">
       <p>Old-money leather, tailored coats and fine knitwear — custom and premium design, crafted by hand and delivered to your door anywhere in the world.</p>
@@ -559,6 +597,9 @@ onScroll();
 const NEWS=["NOW ANNOUNCING — The AMFORD Pakistan Edition is launching soon","Exclusive launch discounts for our Pakistani customers","Premium pieces at special local prices — Pakistan, this one is for you","Worldwide orders open now · Shipped with tracking to your door"];
 const nr=NEWS.map(t=>`<span>${t}<b>✦</b></span>`).join('');$('newsT').innerHTML=nr+nr;
 $('pkwa').href='https://wa.me/'+WA+'?text='+encodeURIComponent("Hello AMFORD, please add me to the Pakistan Edition launch list. Name: \nCity: ");
+const mb=$('mb'),setM=o=>{document.body.classList.toggle('mopen',o);mb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
+mb.addEventListener('click',()=>setM(!document.body.classList.contains('mopen')));
+$('mnav').addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});
 $('wa').href='https://wa.me/'+WA;
 document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.href='mailto:'+EMAIL;a.textContent=EMAIL});
 $('femail').addEventListener('click',()=>{const f=$('f');if(!f.reportValidity())return;const v=id=>$(id).value;location.href=mailLink('Order: '+v('p'),`Hello AMFORD, I'd like to order:\nPiece: ${v('p')}\nSize: ${v('s')}\nQuantity: ${v('q')}\nName: ${v('n')}\nCountry: ${v('c')}\nNotes: ${v('m')}`);$('msg').textContent='Your email app should open with the order. If not, email us at '+EMAIL});
