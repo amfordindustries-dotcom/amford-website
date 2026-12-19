@@ -122,6 +122,15 @@ header .wrap{gap:14px}
 #cd .ok p{color:#d6cfc2;margin:0}
 @media(max-width:860px){#cb{margin-left:auto}#mb{margin-left:0}}
 </style>
+<style>
+.card .n s,#pm .pr s,#cst s{opacity:.45;font-size:.72em;margin-right:8px;text-decoration-thickness:1px}
+.off{display:inline-block;font:600 10px Jost,sans-serif;letter-spacing:.16em;font-style:normal;background:#9e2b25;color:#fff;padding:3px 7px;margin-left:8px;vertical-align:middle}
+#pm .pr .off{font-size:11px}
+.pkoff{font-size:11px;letter-spacing:.18em;color:#e08a7f}
+.pkban{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:1px solid rgba(158,43,37,.6);background:rgba(158,43,37,.12);padding:14px 18px;margin:0 0 26px;font-size:14px;color:#e6dccb}
+.pkban b{font-weight:600;letter-spacing:.2em;font-size:12px;color:#f0a59a}
+.pkban[hidden]{display:none}
+</style>
 </head>
 <body>
 <div class="grain"></div>
@@ -324,7 +333,8 @@ body.ready .hero .fade{opacity:1;transform:none}
 </style>
 <section id="collection"><div class="wrap">
   <div class="ch rv"><div><div class="eyebrow">THE ARCHIVE</div><h2 style="margin-top:20px">The <em>collection</em></h2></div><div class="ctrl"><div class="filters" id="filters"></div><label class="cur">Currency<select id="cur"></select></label></div></div>
-  <div class="grid" id="grid"></div>
+  <div class="pkban" id="pkban" hidden><b>PAKISTAN LAUNCH OFFER</b><span>50% off every piece for our customers in Pakistan — prices shown in rupees are already halved.</span></div>
+<div class="grid" id="grid"></div>
   <p class="note">Choose your currency above. Prices in other currencies are approximate conversions from USD; your exact price and shipping are confirmed on WhatsApp. Custom sizes and designs are quoted separately.</p>
 </div></section>
 
@@ -567,7 +577,7 @@ html,body{overflow-x:clip;max-width:100%}
 <div id="cd" aria-hidden="true"><div class="ov" id="cdo"></div><aside class="pan" role="dialog" aria-label="Your cart">
 <div class="ch"><div><div class="eyebrow" id="cdt">YOUR CART</div></div><button class="cx" id="cdx" aria-label="Close cart">✕</button></div>
 <div id="cv1" class="cv"><div id="cl"></div>
- <div class="cf"><div class="tot"><span>SUBTOTAL</span><b id="cst"></b></div><small>Shipping to your country and final price are confirmed with you before payment. Bulk and wholesale quantities welcome.</small>
+ <div class="cf"><div class="tot"><span>SUBTOTAL</span><b id="cst"></b></div><div class="pkoff" id="cpk" hidden>PAKISTAN LAUNCH OFFER · 50% OFF APPLIED</div><small>Shipping to your country and final price are confirmed with you before payment. Bulk and wholesale quantities welcome.</small>
  <button class="btn" id="cgo" type="button">PROCEED TO CHECKOUT →</button><button class="lnk" id="ccs" type="button">Continue shopping</button></div></div>
 <div id="cv2" class="cv" hidden><button class="lnk back" id="cbk" type="button">← Back to cart</button>
  <form id="cfm" novalidate>
@@ -614,7 +624,12 @@ const CX={USD:{r:1,s:"$",n:"US Dollar"},PKR:{r:279,s:"Rs ",n:"Pakistani Rupee"},
 let CUR="USD";
 try{CUR=localStorage.getItem('amf-cur')||''}catch(e){}
 if(!CX[CUR]){const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');CUR=tz==='Asia/Karachi'?'PKR':tz==='Europe/London'?'GBP':/^Europe\//.test(tz)?'EUR':/Dubai|Muscat|Qatar|Riyadh|Bahrain|Kuwait/.test(tz)?'AED':'USD'}
-function fmt(p){const c=CX[CUR],v=p*c.r;const r=CUR==='PKR'?Math.round(v/100)*100:CUR==='USD'?p:Math.round(v);return c.s+r.toLocaleString('en-US')}
+const PKU=(Intl.DateTimeFormat().resolvedOptions().timeZone||'')==='Asia/Karachi';
+const DSC=()=>PKU&&CUR==='PKR'?0.5:1;
+function fmtO(p){const c=CX[CUR],v=p*c.r;const r=CUR==='PKR'?Math.round(v/100)*100:CUR==='USD'?p:Math.round(v);return c.s+r.toLocaleString('en-US')}
+function fmt(p){return fmtO(p*DSC())}
+function priceHTML(p){return DSC()<1?`<s>${fmtO(p)}</s>${fmt(p)}<em class="off">50% OFF</em>`:fmt(p)}
+function ptxt(p){return DSC()<1?`${fmt(p)} — Pakistan launch price, 50% off ${fmtO(p)}`:fmt(p)+(CUR==='USD'?'':' / $'+p)}
 
 const grid=$('grid'), fl=$('filters'), sel=$('p');
 const cats=["All","Leather","Outerwear","Knitwear","Essentials"];
@@ -635,7 +650,7 @@ function draw(){
   const list=P.filter(x=>cur==="All"||x.c===cur);
   grid.innerHTML=list.map((x,k)=>`
   <article class="card"><div class="ph"><span class="tag">${x.c.toUpperCase()}</span><img src="img/${x.i}.jpg?v=${V}" alt="${x.n}" loading="lazy"><button data-n="${x.n}">ADD TO CART</button></div>
-  <div class="in2"><div><h3>${x.n}</h3><div class="d">${x.d}</div></div><span class="n">${fmt(x.p)}</span></div></article>`).join('');
+  <div class="in2"><div><h3>${x.n}</h3><div class="d">${x.d}</div></div><span class="n">${priceHTML(x.p)}</span></div></article>`).join('');
   grid.querySelectorAll('.card').forEach((c,k)=>{c.style.transitionDelay=(k%4)*.09+'s';io.observe(c)});
 }
 function setCat(c){cur=c;[...fl.children].forEach(b=>b.classList.toggle('on',b.textContent===c.toUpperCase()));draw()}
@@ -646,12 +661,12 @@ document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>set
 // product popup
 const sizes=["XS","S","M","L","XL","XXL","Custom"]; let curP=null, curS="M";
 const pm=$('pm');
-function orderText(){return `Hello AMFORD, I'd like to order:\nPiece: ${curP.n} (${fmt(curP.p)}${CUR==='USD'?'':' / $'+curP.p})\nSize: ${curS}\nQuantity: 1`}
+function orderText(){return `Hello AMFORD, I'd like to order:\nPiece: ${curP.n} (${ptxt(curP.p)})\nSize: ${curS}\nQuantity: 1`}
 function mailLink(subj,body){return 'mailto:'+EMAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body)}
-function waLink(){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(`Hello AMFORD, I'd like to order:\nPiece: ${curP.n} (${fmt(curP.p)}${CUR==='USD'?'':' / $'+curP.p})\nSize: ${curS}\nQuantity: 1`)}
+function waLink(){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(`Hello AMFORD, I'd like to order:\nPiece: ${curP.n} (${ptxt(curP.p)})\nSize: ${curS}\nQuantity: 1`)}
 let fromEl=null;
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function openP(n,src){curP=P.find(x=>x.n===n);if(!curP)return;fromEl=src||null;$('pmi').src='img/'+curP.i+'.jpg?v='+V;$('pmi').alt=curP.n;$('pmc').textContent=curP.c.toUpperCase();$('pmn').textContent=curP.n;$('pmp').textContent=fmt(curP.p);$('pml').textContent=curP.l;
+function openP(n,src){curP=P.find(x=>x.n===n);if(!curP)return;fromEl=src||null;$('pmi').src='img/'+curP.i+'.jpg?v='+V;$('pmi').alt=curP.n;$('pmc').textContent=curP.c.toUpperCase();$('pmn').textContent=curP.n;$('pmp').innerHTML=priceHTML(curP.p);$('pml').textContent=curP.l;
  $('pms').innerHTML=sizes.map(z=>`<button class="${z===curS?'on':''}">${z}</button>`).join('');$('pmw').href=waLink();$('pme').href=mailLink('Order: '+curP.n,orderText()+'\nName:\nCountry:\nDelivery address:');
  const box=$('pmb');pm.classList.add('on');document.body.style.overflow='hidden';box.scrollTop=0;
  if(fromEl&&!RM){const f=fromEl.getBoundingClientRect(),t=box.getBoundingClientRect();box.classList.remove('fly');box.style.transform=`translate(${f.left-t.left}px,${f.top-t.top}px) scale(${f.width/t.width},${f.height/t.height})`;box.offsetWidth;box.classList.add('fly');box.style.transform='none'}
@@ -669,7 +684,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!RM){
 sel.innerHTML=P.map(x=>`<option value="${x.n}">${x.n} — ${fmt(x.p)}</option>`).join('')+'<option>Custom design</option><option>Wholesale / bulk order</option>';
 draw();
 const cs=$('cur');cs.innerHTML=Object.keys(CX).map(k=>`<option value="${k}">${k} — ${CX[k].n}</option>`).join('');cs.value=CUR;
-cs.addEventListener('change',()=>{CUR=cs.value;try{localStorage.setItem('amf-cur',CUR)}catch(e){}grid.querySelectorAll('.card').forEach((c,i)=>{const el=c.querySelector('.n'),p=P.find(x=>x.n===c.querySelector('[data-n]').dataset.n).p;el.classList.add('flip');setTimeout(()=>{el.textContent=fmt(p);el.classList.remove('flip')},250+i*25)});const sv=sel.value;sel.innerHTML=P.map(x=>`<option value="${x.n}">${x.n} — ${fmt(x.p)}</option>`).join('')+'<option>Custom design</option><option>Wholesale / bulk order</option>';sel.value=sv});
+cs.addEventListener('change',()=>{CUR=cs.value;try{localStorage.setItem('amf-cur',CUR)}catch(e){}grid.querySelectorAll('.card').forEach((c,i)=>{const el=c.querySelector('.n'),p=P.find(x=>x.n===c.querySelector('[data-n]').dataset.n).p;el.classList.add('flip');setTimeout(()=>{el.innerHTML=priceHTML(p);el.classList.remove('flip')},250+i*25)});const sv=sel.value;sel.innerHTML=P.map(x=>`<option value="${x.n}">${x.n} — ${fmt(x.p)}</option>`).join('')+'<option>Custom design</option><option>Wholesale / bulk order</option>';sel.value=sv});
 
 const man=$('manifesto');
 man.innerHTML=man.innerHTML.replace(/(<span class="g">[^<]+<\/span>)|([^\s<]+)/g,(m,a,b)=>a?a:`<span>${b}</span>`);
@@ -709,8 +724,8 @@ function addC(n,sz,q){q=Math.max(1,Math.min(999,q|0||1));const it=CART.find(x=>x
 function renderC(){const l=$('cl');
  if(!CART.length){l.innerHTML='<div class="em"><b>Your cart is empty.</b>Explore the collection and add your pieces.</div>';$('cgo').disabled=true;$('cgo').style.opacity=.4}
  else{$('cgo').disabled=false;$('cgo').style.opacity='';l.innerHTML=CART.map((x,i)=>{const p=pOf(x.n);return `<div class="it" data-i="${i}" style="animation-delay:${i*.05}s"><img src="img/${p.i}.jpg?v=${V}" alt=""><div><h4>${esc(p.n)}</h4><div class="m">SIZE ${esc(x.s)} · ${fmt(p.p)} EACH</div><div class="rw"><div class="qty"><button data-d="-1" aria-label="Less">−</button><input type="number" min="1" max="999" value="${x.q}" aria-label="Quantity"><button data-d="1" aria-label="More">+</button></div><span class="lp">${fmt(p.p*x.q)}</span></div><button class="rm">REMOVE</button></div></div>`}).join('')}
- $('cst').textContent=fmt(cTotal());}
-function sumText(){return CART.map((x,i)=>`${i+1}. ${x.n} — Size ${x.s} × ${x.q} — ${fmt(pOf(x.n).p*x.q)}`).join('\n')+`\n\nItems: ${cCount()}\nTotal: ${fmt(cTotal())}${CUR==='USD'?'':' (approx. $'+cTotal().toLocaleString('en-US')+')'}`}
+ $('cst').innerHTML=DSC()<1&&CART.length?`<s>${fmtO(cTotal())}</s> ${fmt(cTotal())}`:fmt(cTotal());$('cpk').hidden=!(DSC()<1&&CART.length);}
+function sumText(){return CART.map((x,i)=>`${i+1}. ${x.n} — Size ${x.s} × ${x.q} — ${fmt(pOf(x.n).p*x.q)}`).join('\n')+`\n\nItems: ${cCount()}${DSC()<1?'\nPakistan launch offer: 50% off applied (was '+fmtO(cTotal())+')':''}\nTotal: ${fmt(cTotal())}${CUR==='USD'?'':' (approx. $'+(cTotal()*DSC()).toLocaleString('en-US')+')'}`}
 function view(k){['cv1','cv2','cv3'].forEach(v=>$(v).hidden=v!==k);$('cdt').textContent=k==='cv2'?'CHECKOUT':k==='cv3'?'THANK YOU':'YOUR CART';$(k).scrollTop=0;
  if(k==='cv2')$('ksum').innerHTML='<b>ORDER SUMMARY</b><br>'+esc(sumText()).replace(/\n/g,'<br>')}
 function openC(k){renderC();view(k||'cv1');$('cd').classList.add('on');$('cd').setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
@@ -733,6 +748,7 @@ $('kem').addEventListener('click',()=>{if(!CART.length||!checkF())return;const n
 $('cfm').addEventListener('input',e=>e.target.classList.remove('bad'));
 cs.addEventListener('change',()=>{renderC();if(!$('cv2').hidden)view('cv2')});
 badge();renderC();
+const pkb=$('pkban');const pkT=()=>{if(pkb)pkb.hidden=DSC()===1};pkT();cs.addEventListener('change',pkT);
 const mb=$('mb'),setM=o=>{document.body.classList.toggle('mopen',o);mb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
 mb.addEventListener('click',()=>setM(!document.body.classList.contains('mopen')));
 $('mnav').addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});
