@@ -758,7 +758,7 @@ $('femail').addEventListener('click',()=>{const f=$('f');if(!f.reportValidity())
 $('f').addEventListener('submit',e=>{
   e.preventDefault();
   const v=id=>$(id).value;
-  const t=`Hello AMFORD, I'd like to order:\nPiece: ${v('p')}${(P.find(x=>x.n===v('p'))||{}).p?' ($'+P.find(x=>x.n===v('p')).p+')':''}\nSize: ${v('s')}\nQuantity: ${v('q')}\nName: ${v('n')}\nCountry: ${v('c')}\nNotes: ${v('m')}`;
+  const t=`Hello AMFORD, I'd like to order:\nPiece: ${v('p')}${(P.find(x=>x.n===v('p'))||{}).p?' ('+ptxt(P.find(x=>x.n===v('p')).p)+')':''}\nSize: ${v('s')}\nQuantity: ${v('q')}\nName: ${v('n')}\nCountry: ${v('c')}\nNotes: ${v('m')}`;
   const url='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
   const w=window.open(url,'_blank');
   const m=$('msg'); m.textContent=w?'WhatsApp opened with your order.':'';
