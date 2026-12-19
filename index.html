@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AMFORD Industries</title>
-<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=1">
-<link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png?v=1">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=1">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png?v=2">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
 <meta name="theme-color" content="#111111">
 <meta name="claude:search" content="Luxury storefront website for AMFORD Industries, an old-money clothing brand of leather jackets, tailored coats and knitwear shipped worldwide. Visitors browse an animated collection and send an order or price request on WhatsApp. Black, ivory and antique-gold editorial design with cinematic motion, like a fashion-house website.">
 <meta name="description" content="AMFORD Industries — old-money leather, outerwear and knitwear. Custom and premium design, crafted in Pakistan, shipped worldwide.">
@@ -198,6 +198,16 @@ h2 .w>span{display:inline-block;transform:translateY(105%);transition:transform 
 .order .bgi{will-change:transform}
 @media (prefers-reduced-motion:reduce){.stg>*,.rvL{opacity:1;transform:none}.ceo .sig{clip-path:none}}
 </style>
+<style>
+header .logo{flex-direction:row;align-items:center;gap:12px}
+.logo .lgt{display:flex;flex-direction:column;align-items:center;line-height:1}
+.logo .lgm{width:46px;height:46px;border-radius:8px;object-fit:cover;box-shadow:0 0 0 1px rgba(182,154,112,.35);transition:transform .6s var(--ease)}
+.logo:hover .lgm{transform:rotate(-6deg) scale(1.06)}
+#loader .ldm{display:block;width:110px;height:110px;margin:0 auto 22px;border-radius:14px;opacity:0;transform:scale(.8);animation:ldm 1s var(--ease) .1s forwards;box-shadow:0 0 60px rgba(182,154,112,.25)}
+@keyframes ldm{to{opacity:1;transform:none}}
+footer .big .ftm{display:block;width:clamp(70px,9vw,120px);height:auto;margin:0 auto 18px;border-radius:12px}
+@media(max-width:860px){.logo .lgm{width:38px;height:38px;border-radius:6px}header .logo{gap:9px}}
+</style>
 </head>
 <body>
 <div class="grain"></div>
@@ -213,7 +223,7 @@ h2 .w>span{display:inline-block;transform:translateY(105%);transition:transform 
 #loader small{display:block;text-align:center;margin-top:18px;font-size:12px;letter-spacing:.4em;color:var(--mute);opacity:0;animation:fade 1s ease .9s forwards}
 @keyframes up{to{transform:none}}@keyframes grow{to{transform:scaleX(1)}}@keyframes fade{to{opacity:1}}
 </style>
-<div id="loader"><div><div class="w"><span>A</span><span style="animation-delay:.06s">M</span><span style="animation-delay:.12s">F</span><span style="animation-delay:.18s">O</span><span style="animation-delay:.24s">R</span><span style="animation-delay:.3s">D</span></div><div class="bar"><i></i></div><small>ONLY FOR PREMIUMS</small></div></div>
+<div id="loader"><div><img class="ldm" src="img/af-logo.jpg?v=2" alt="" width="110" height="110"><div class="w"><span>A</span><span style="animation-delay:.06s">M</span><span style="animation-delay:.12s">F</span><span style="animation-delay:.18s">O</span><span style="animation-delay:.24s">R</span><span style="animation-delay:.3s">D</span></div><div class="bar"><i></i></div><small>ONLY FOR PREMIUMS</small></div></div>
 
 <style>
 header{position:fixed;inset:0 0 auto;z-index:50;transition:background .6s,backdrop-filter .6s,border-color .6s;border-bottom:1px solid transparent}
@@ -250,7 +260,7 @@ header{top:36px!important}
 <div id="news" role="region" aria-label="News"><span class="lab"><i></i>NEWS</span><a href="#pakistan"><div class="t" id="newsT"></div></a></div>
 <div id="prog"></div>
 <header id="hd"><div class="wrap">
-  <a class="logo" href="#top"><span>AMF<b>O</b>RD</span><small>BY AMMAD GILLANI</small></a>
+  <a class="logo" href="#top"><img class="lgm" src="img/af-logo.jpg?v=2" alt="AMFORD AF logo" width="46" height="46"><span class="lgt"><span>AMF<b>O</b>RD</span><small>BY AMMAD GILLANI</small></span></a>
   <nav><a href="#collection">COLLECTION</a><a href="#pakistan">PAKISTAN</a><a href="#house">THE HOUSE</a><a href="#ceo">OUR CEO</a><a href="#shipping">SHIPPING</a><a href="#faq">FAQ</a></nav>
   <button id="cb" aria-label="Open cart"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="cbn">0</span></button>
   <a class="btn" href="#order">ORDER</a>
@@ -585,7 +595,7 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;f
 footer .row a{text-decoration:none}footer .row a:hover{color:var(--g)}
 </style>
 <footer><div class="wrap">
-  <div class="big rv">AMFORD</div>
+  <div class="big rv"><img class="ftm" src="img/af-logo.jpg?v=2" alt="AMFORD AF logo" width="120" height="120">AMFORD</div>
   <div class="row"><span>© 2026 AMFORD Industries · Founder &amp; CEO Ammad Gillani</span><span><a href="#collection">Collection</a> · <a href="#order">Order</a> · <a href="https://www.instagram.com/amford.industries/">Instagram</a></span></div>
 </div></footer>
 <style>
