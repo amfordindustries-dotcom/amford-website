@@ -131,6 +131,42 @@ header .wrap{gap:14px}
 .pkban b{font-weight:600;letter-spacing:.2em;font-size:12px;color:#f0a59a}
 .pkban[hidden]{display:none}
 </style>
+<style>
+.show{position:relative;height:420vh;background:#0c0b0a}
+.show .stk{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
+.sglow{position:absolute;inset:-20%;background:radial-gradient(circle at 70% 50%,rgba(182,154,112,.22),transparent 55%);transition:background 1.2s var(--ease)}
+.sbig{position:absolute;left:0;bottom:6%;white-space:nowrap;font:italic 400 clamp(90px,17vw,260px)/1 "Cormorant Garamond",serif;color:transparent;-webkit-text-stroke:1px rgba(182,154,112,.22);pointer-events:none;will-change:transform}
+.show .sg{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(24px,5vw,80px);align-items:center;width:100%}
+.stx{display:flex;flex-direction:column;gap:18px}
+.sno{font:400 15px Jost,sans-serif;letter-spacing:.3em;color:var(--mute)}.sno b{color:var(--g2);font-weight:500;font-size:22px}
+.swap{min-height:230px}
+.swap h2{font-size:clamp(38px,5vw,74px);line-height:1.02;margin:0}
+.swap p{color:#cfc8bb;max-width:430px;margin:16px 0 0;font-size:16px}
+.spr{font:400 34px "Cormorant Garamond",serif;color:var(--g2);margin-top:14px}
+.spr s{opacity:.45;font-size:.7em;margin-right:8px}
+.swap>*{transition:opacity .55s var(--ease),transform .7s var(--ease),filter .55s}
+.swap.out>*{opacity:0;transform:translateY(-26px);filter:blur(6px)}
+.swap.pre>*{opacity:0;transform:translateY(34px);filter:blur(6px);transition:none}
+.swap>*:nth-child(2){transition-delay:.06s}.swap>*:nth-child(3){transition-delay:.12s}
+.sbar{height:1px;background:rgba(242,237,227,.15);width:min(320px,100%);margin-top:10px}.sbar i{display:block;height:100%;background:var(--g);transform-origin:left;transform:scaleX(0)}
+.simg{position:relative;aspect-ratio:3/4;max-height:78svh;width:100%;justify-self:center;max-width:560px;perspective:1200px}
+.simg .sl{position:absolute;inset:0;overflow:hidden;clip-path:inset(100% 0 0 0);transition:clip-path 1.1s var(--ease);background:#1a1a1a;box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.simg .sl.on{clip-path:inset(0 0 0 0)}
+.simg .sl.gone{clip-path:inset(0 0 100% 0)}
+.simg .sl img{width:100%;height:100%;object-fit:cover;transform:scale(1.25);transition:transform 1.6s var(--ease)}
+.simg .sl.on img{transform:scale(1)}
+.simg .fr{position:absolute;inset:-14px;border:1px solid rgba(182,154,112,.35);pointer-events:none;will-change:transform}
+.shint{position:absolute;right:28px;bottom:26px;font-size:11px;letter-spacing:.3em;color:var(--mute);writing-mode:vertical-rl}
+@media(max-width:860px){.show{height:400vh}.show .sg{grid-template-columns:1fr;gap:18px;padding-top:150px}.simg{order:-1;max-height:44svh;width:auto;aspect-ratio:3/4;height:44svh}.swap{min-height:170px}.swap h2{font-size:clamp(30px,8.5vw,42px)}.swap p{font-size:14px;margin-top:8px}.spr{font-size:26px;margin-top:6px}.stx{gap:10px}.shint{display:none}.sbig{bottom:2%}}
+/* card image wipe-in */
+.card .ph img{clip-path:inset(0 0 100% 0);transform:scale(1.18);transition:clip-path 1.2s var(--ease),transform 1.6s var(--ease)}
+.card.in .ph img{clip-path:inset(0 0 0 0);transform:scale(1)}
+/* heading word rise */
+h2 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+h2 .w>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
+.in h2 .w>span,h2.in .w>span{transform:none}
+@media (prefers-reduced-motion:reduce){.card .ph img{clip-path:none;transform:none}h2 .w>span{transform:none}.simg .sl{transition:none}}
+</style>
 </head>
 <body>
 <div class="grain"></div>
@@ -331,6 +367,21 @@ body.ready .hero .fade{opacity:1;transform:none}
 @media(hover:none){.ph button{transform:none;opacity:.95}}
 .note{font-size:13px;color:var(--mute);margin-top:44px;text-align:center}
 </style>
+<section class="show" id="show"><div class="stk">
+ <div class="sglow" id="sglow"></div>
+ <div class="sbig" id="sbig" aria-hidden="true">AMFORD · SIGNATURE · AMFORD · SIGNATURE ·</div>
+ <div class="wrap sg">
+  <div class="stx">
+   <div class="eyebrow">THE SIGNATURE EDIT</div>
+   <div class="sno"><b id="sno">01</b> / 04</div>
+   <div class="swap" id="swap"><h2 id="snm"></h2><p id="sds"></p><div class="spr" id="spr"></div></div>
+   <button class="btn" id="sbtn" type="button">VIEW THE PIECE →</button>
+   <div class="sbar"><i id="sbari"></i></div>
+  </div>
+  <div class="simg" id="simg"></div>
+ </div>
+ <div class="shint">SCROLL</div>
+</div></section>
 <section id="collection"><div class="wrap">
   <div class="ch rv"><div><div class="eyebrow">THE ARCHIVE</div><h2 style="margin-top:20px">The <em>collection</em></h2></div><div class="ctrl"><div class="filters" id="filters"></div><label class="cur">Currency<select id="cur"></select></label></div></div>
   <div class="pkban" id="pkban" hidden><b>PAKISTAN LAUNCH OFFER</b><span>30% off every piece for our customers in Pakistan — the rupee prices shown already include your discount.</span></div>
@@ -749,6 +800,38 @@ $('cfm').addEventListener('input',e=>e.target.classList.remove('bad'));
 cs.addEventListener('change',()=>{renderC();if(!$('cv2').hidden)view('cv2')});
 badge();renderC();
 const pkb=$('pkban');const pkT=()=>{if(pkb)pkb.hidden=DSC()===1};pkT();cs.addEventListener('change',pkT);
+
+/* ===== SCROLL SHOWCASE ===== */
+(function(){
+ const picks=["Signature Distressed Brown Leather Jacket","Heritage Distressed Leather Bomber","Burgundy Long Coat","Premium Tennis Knit Sweater"].map(n=>P.find(x=>x.n===n)).filter(Boolean);
+ const glows=["rgba(150,95,55,.30)","rgba(120,80,45,.28)","rgba(140,40,50,.30)","rgba(190,180,150,.22)"];
+ const sec=$('show'),simg=$('simg');if(!sec||!picks.length)return;
+ simg.innerHTML=picks.map((x,i)=>`<div class="sl" data-i="${i}"><img src="img/${x.i}.jpg?v=${V}" alt="${x.n}" loading="lazy"></div>`).join('')+'<div class="fr" id="sfr"></div>';
+ const sls=[...simg.querySelectorAll('.sl')],sw=$('swap');let cur=-1;
+ function fill(i){const x=picks[i];$('snm').textContent=x.n;$('sds').textContent=x.d;$('spr').innerHTML=priceHTML(x.p);$('sno').textContent=String(i+1).padStart(2,'0')}
+ function setI(i){if(i===cur)return;const first=cur<0;cur=i;
+  sls.forEach((l,k)=>{l.classList.toggle('on',k===i);l.classList.toggle('gone',k<i)});
+  $('sglow').style.background=`radial-gradient(circle at 70% 50%,${glows[i%glows.length]},transparent 55%)`;
+  if(first||RM){fill(i);return}
+  sw.classList.add('out');setTimeout(()=>{fill(i);sw.classList.remove('out');sw.classList.add('pre');void sw.offsetWidth;sw.classList.remove('pre')},380)}
+ function upd(){const r=sec.getBoundingClientRect(),h=innerHeight,tot=r.height-h;
+  if(r.bottom<0||r.top>h)return;const p=Math.min(1,Math.max(0,-r.top/tot));
+  setI(Math.min(picks.length-1,Math.floor(p*picks.length)));
+  $('sbari').style.transform=`scaleX(${p})`;
+  $('sbig').style.transform=`translateX(${-p*45}%)`;
+  const lp=(p*picks.length)%1;$('sfr').style.transform=`translate(${(lp-.5)*-18}px,${(lp-.5)*18}px)`;
+  if(!RM)simg.style.transform=`rotateY(${(lp-.5)*-6}deg)`}
+ addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);upd();if(cur<0)setI(0);
+ $('sbtn').addEventListener('click',()=>openP(picks[cur].n,simg));
+ simg.addEventListener('click',()=>openP(picks[cur].n,simg));simg.style.cursor='pointer';
+ cs.addEventListener('change',()=>{if(cur>=0)$('spr').innerHTML=priceHTML(picks[cur].p)});
+})();
+/* ===== HEADING WORD RISE ===== */
+document.querySelectorAll('section:not(.hero):not(.show) h2').forEach(h=>{
+ const wrap=node=>{[...node.childNodes].forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const w=document.createElement('span');w.className='w';const i=document.createElement('span');i.textContent=t;w.append(i);f.append(w)});n.replaceWith(f)}else if(n.nodeType===1&&n.tagName!=='BR')wrap(n)})};
+ wrap(h);h.querySelectorAll('.w>span').forEach((s,k)=>s.style.transitionDelay=(k*.06)+'s');
+ if(!h.closest('.rv')){h.classList.add('rvh');io.observe(h)}
+});
 const mb=$('mb'),setM=o=>{document.body.classList.toggle('mopen',o);mb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
 mb.addEventListener('click',()=>setM(!document.body.classList.contains('mopen')));
 $('mnav').addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});
