@@ -333,7 +333,7 @@ body.ready .hero .fade{opacity:1;transform:none}
 </style>
 <section id="collection"><div class="wrap">
   <div class="ch rv"><div><div class="eyebrow">THE ARCHIVE</div><h2 style="margin-top:20px">The <em>collection</em></h2></div><div class="ctrl"><div class="filters" id="filters"></div><label class="cur">Currency<select id="cur"></select></label></div></div>
-  <div class="pkban" id="pkban" hidden><b>PAKISTAN LAUNCH OFFER</b><span>50% off every piece for our customers in Pakistan — prices shown in rupees are already halved.</span></div>
+  <div class="pkban" id="pkban" hidden><b>PAKISTAN LAUNCH OFFER</b><span>30% off every piece for our customers in Pakistan — the rupee prices shown already include your discount.</span></div>
 <div class="grid" id="grid"></div>
   <p class="note">Choose your currency above. Prices in other currencies are approximate conversions from USD; your exact price and shipping are confirmed on WhatsApp. Custom sizes and designs are quoted separately.</p>
 </div></section>
@@ -577,7 +577,7 @@ html,body{overflow-x:clip;max-width:100%}
 <div id="cd" aria-hidden="true"><div class="ov" id="cdo"></div><aside class="pan" role="dialog" aria-label="Your cart">
 <div class="ch"><div><div class="eyebrow" id="cdt">YOUR CART</div></div><button class="cx" id="cdx" aria-label="Close cart">✕</button></div>
 <div id="cv1" class="cv"><div id="cl"></div>
- <div class="cf"><div class="tot"><span>SUBTOTAL</span><b id="cst"></b></div><div class="pkoff" id="cpk" hidden>PAKISTAN LAUNCH OFFER · 50% OFF APPLIED</div><small>Shipping to your country and final price are confirmed with you before payment. Bulk and wholesale quantities welcome.</small>
+ <div class="cf"><div class="tot"><span>SUBTOTAL</span><b id="cst"></b></div><div class="pkoff" id="cpk" hidden>PAKISTAN LAUNCH OFFER · 30% OFF APPLIED</div><small>Shipping to your country and final price are confirmed with you before payment. Bulk and wholesale quantities welcome.</small>
  <button class="btn" id="cgo" type="button">PROCEED TO CHECKOUT →</button><button class="lnk" id="ccs" type="button">Continue shopping</button></div></div>
 <div id="cv2" class="cv" hidden><button class="lnk back" id="cbk" type="button">← Back to cart</button>
  <form id="cfm" novalidate>
@@ -625,11 +625,11 @@ let CUR="USD";
 try{CUR=localStorage.getItem('amf-cur')||''}catch(e){}
 if(!CX[CUR]){const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');CUR=tz==='Asia/Karachi'?'PKR':tz==='Europe/London'?'GBP':/^Europe\//.test(tz)?'EUR':/Dubai|Muscat|Qatar|Riyadh|Bahrain|Kuwait/.test(tz)?'AED':'USD'}
 const PKU=(Intl.DateTimeFormat().resolvedOptions().timeZone||'')==='Asia/Karachi';
-const DSC=()=>PKU&&CUR==='PKR'?0.5:1;
+const DSC=()=>PKU&&CUR==='PKR'?0.7:1;
 function fmtO(p){const c=CX[CUR],v=p*c.r;const r=CUR==='PKR'?Math.round(v/100)*100:CUR==='USD'?p:Math.round(v);return c.s+r.toLocaleString('en-US')}
 function fmt(p){return fmtO(p*DSC())}
-function priceHTML(p){return DSC()<1?`<s>${fmtO(p)}</s>${fmt(p)}<em class="off">50% OFF</em>`:fmt(p)}
-function ptxt(p){return DSC()<1?`${fmt(p)} — Pakistan launch price, 50% off ${fmtO(p)}`:fmt(p)+(CUR==='USD'?'':' / $'+p)}
+function priceHTML(p){return DSC()<1?`<s>${fmtO(p)}</s>${fmt(p)}<em class="off">30% OFF</em>`:fmt(p)}
+function ptxt(p){return DSC()<1?`${fmt(p)} — Pakistan launch price, 30% off ${fmtO(p)}`:fmt(p)+(CUR==='USD'?'':' / $'+p)}
 
 const grid=$('grid'), fl=$('filters'), sel=$('p');
 const cats=["All","Leather","Outerwear","Knitwear","Essentials"];
@@ -725,7 +725,7 @@ function renderC(){const l=$('cl');
  if(!CART.length){l.innerHTML='<div class="em"><b>Your cart is empty.</b>Explore the collection and add your pieces.</div>';$('cgo').disabled=true;$('cgo').style.opacity=.4}
  else{$('cgo').disabled=false;$('cgo').style.opacity='';l.innerHTML=CART.map((x,i)=>{const p=pOf(x.n);return `<div class="it" data-i="${i}" style="animation-delay:${i*.05}s"><img src="img/${p.i}.jpg?v=${V}" alt=""><div><h4>${esc(p.n)}</h4><div class="m">SIZE ${esc(x.s)} · ${fmt(p.p)} EACH</div><div class="rw"><div class="qty"><button data-d="-1" aria-label="Less">−</button><input type="number" min="1" max="999" value="${x.q}" aria-label="Quantity"><button data-d="1" aria-label="More">+</button></div><span class="lp">${fmt(p.p*x.q)}</span></div><button class="rm">REMOVE</button></div></div>`}).join('')}
  $('cst').innerHTML=DSC()<1&&CART.length?`<s>${fmtO(cTotal())}</s> ${fmt(cTotal())}`:fmt(cTotal());$('cpk').hidden=!(DSC()<1&&CART.length);}
-function sumText(){return CART.map((x,i)=>`${i+1}. ${x.n} — Size ${x.s} × ${x.q} — ${fmt(pOf(x.n).p*x.q)}`).join('\n')+`\n\nItems: ${cCount()}${DSC()<1?'\nPakistan launch offer: 50% off applied (was '+fmtO(cTotal())+')':''}\nTotal: ${fmt(cTotal())}${CUR==='USD'?'':' (approx. $'+(cTotal()*DSC()).toLocaleString('en-US')+')'}`}
+function sumText(){return CART.map((x,i)=>`${i+1}. ${x.n} — Size ${x.s} × ${x.q} — ${fmt(pOf(x.n).p*x.q)}`).join('\n')+`\n\nItems: ${cCount()}${DSC()<1?'\nPakistan launch offer: 30% off applied (was '+fmtO(cTotal())+')':''}\nTotal: ${fmt(cTotal())}${CUR==='USD'?'':' (approx. $'+(cTotal()*DSC()).toLocaleString('en-US')+')'}`}
 function view(k){['cv1','cv2','cv3'].forEach(v=>$(v).hidden=v!==k);$('cdt').textContent=k==='cv2'?'CHECKOUT':k==='cv3'?'THANK YOU':'YOUR CART';$(k).scrollTop=0;
  if(k==='cv2')$('ksum').innerHTML='<b>ORDER SUMMARY</b><br>'+esc(sumText()).replace(/\n/g,'<br>')}
 function openC(k){renderC();view(k||'cv1');$('cd').classList.add('on');$('cd').setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
