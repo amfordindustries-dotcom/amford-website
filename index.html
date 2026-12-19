@@ -132,11 +132,11 @@ header .wrap{gap:14px}
 .pkban[hidden]{display:none}
 </style>
 <style>
-.show{position:relative;height:420vh;background:#0c0b0a}
-.show .stk{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
+.sedit{position:relative;height:420vh;background:#0c0b0a}
+.sedit .stk{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
 .sglow{position:absolute;inset:-20%;background:radial-gradient(circle at 70% 50%,rgba(182,154,112,.22),transparent 55%);transition:background 1.2s var(--ease)}
 .sbig{position:absolute;left:0;bottom:6%;white-space:nowrap;font:italic 400 clamp(90px,17vw,260px)/1 "Cormorant Garamond",serif;color:transparent;-webkit-text-stroke:1px rgba(182,154,112,.22);pointer-events:none;will-change:transform}
-.show .sg{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(24px,5vw,80px);align-items:center;width:100%}
+.sedit .sg{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(24px,5vw,80px);align-items:center;width:100%}
 .stx{display:flex;flex-direction:column;gap:18px}
 .sno{font:400 15px Jost,sans-serif;letter-spacing:.3em;color:var(--mute)}.sno b{color:var(--g2);font-weight:500;font-size:22px}
 .swap{min-height:230px}
@@ -157,7 +157,7 @@ header .wrap{gap:14px}
 .simg .sl.on img{transform:scale(1)}
 .simg .fr{position:absolute;inset:-14px;border:1px solid rgba(182,154,112,.35);pointer-events:none;will-change:transform}
 .shint{position:absolute;right:28px;bottom:26px;font-size:11px;letter-spacing:.3em;color:var(--mute);writing-mode:vertical-rl}
-@media(max-width:860px){.show{height:400vh}.show .sg{grid-template-columns:1fr;gap:14px;padding-top:190px}.simg{order:-1;max-height:40svh;width:auto;aspect-ratio:3/4;height:40svh}.swap{min-height:170px}.swap h2{font-size:clamp(30px,8.5vw,42px)}.swap p{font-size:14px;margin-top:8px}.spr{font-size:26px;margin-top:6px}.stx{gap:10px}.shint{display:none}.sbig{bottom:2%}}
+@media(max-width:860px){.sedit{height:400vh}.sedit .sg{grid-template-columns:1fr;gap:14px;padding-top:190px}.simg{order:-1;max-height:40svh;width:auto;aspect-ratio:3/4;height:40svh}.swap{min-height:170px}.swap h2{font-size:clamp(30px,8.5vw,42px)}.swap p{font-size:14px;margin-top:8px}.spr{font-size:26px;margin-top:6px}.stx{gap:10px}.shint{display:none}.sbig{bottom:2%}}
 /* card image wipe-in */
 .card .ph img{clip-path:inset(0 0 100% 0);transform:scale(1.18);transition:clip-path 1.2s var(--ease),transform 1.6s var(--ease)}
 .card.in .ph img{clip-path:inset(0 0 0 0);transform:scale(1)}
@@ -367,7 +367,7 @@ body.ready .hero .fade{opacity:1;transform:none}
 @media(hover:none){.ph button{transform:none;opacity:.95}}
 .note{font-size:13px;color:var(--mute);margin-top:44px;text-align:center}
 </style>
-<section class="show" id="show"><div class="stk">
+<section class="sedit" id="show"><div class="stk">
  <div class="sglow" id="sglow"></div>
  <div class="sbig" id="sbig" aria-hidden="true">AMFORD · SIGNATURE · AMFORD · SIGNATURE ·</div>
  <div class="wrap sg">
@@ -828,7 +828,7 @@ const pkb=$('pkban');const pkT=()=>{if(pkb)pkb.hidden=DSC()===1};pkT();cs.addEve
  cs.addEventListener('change',()=>{if(cur>=0)$('spr').innerHTML=priceHTML(picks[cur].p)});
 })();
 /* ===== HEADING WORD RISE ===== */
-document.querySelectorAll('section:not(.hero):not(.show) h2').forEach(h=>{
+document.querySelectorAll('section:not(.hero):not(.sedit) h2').forEach(h=>{
  const wrap=node=>{[...node.childNodes].forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const w=document.createElement('span');w.className='w';const i=document.createElement('span');i.textContent=t;w.append(i);f.append(w)});n.replaceWith(f)}else if(n.nodeType===1&&n.tagName!=='BR')wrap(n)})};
  wrap(h);h.querySelectorAll('.w>span').forEach((s,k)=>s.style.transitionDelay=(k*.06)+'s');
  if(!h.closest('.rv')){h.classList.add('rvh');io.observe(h)}
