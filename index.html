@@ -11,7 +11,7 @@
 <style>
 :root{--k:#0d0d0d;--k2:#111;--iv:#F2EDE3;--g:#B69A70;--g2:#d4bc92;--ch:#393939;--sa:#D8CBB7;--mute:#a8a093;color-scheme:dark;--ease:cubic-bezier(.19,1,.22,1)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth;scroll-padding-top:116px}
 body{margin:0;background:var(--k);color:var(--iv);font:16px/1.65 Jost,system-ui,sans-serif;font-weight:300;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-height:1.02;margin:0}
 h2{font-size:clamp(40px,6vw,76px)}
@@ -63,6 +63,19 @@ nav a:hover::after{transform:scaleX(1);transform-origin:left}
 header .btn{padding:11px 22px;font-size:12px}
 @media(max-width:860px){nav{display:none}}
 </style>
+<style>
+#news{position:fixed;top:0;left:0;right:0;z-index:55;height:36px;background:var(--g);color:var(--k);overflow:hidden;display:flex;align-items:center;font-size:12.5px;letter-spacing:.16em;font-weight:500}
+#news .lab{flex:none;height:100%;display:flex;align-items:center;padding:0 16px;background:var(--k);color:var(--g2);letter-spacing:.24em;position:relative;z-index:1}
+#news .lab i{width:7px;height:7px;border-radius:50%;background:#e0b25a;margin-right:10px;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+#news .t{display:flex;width:max-content;animation:mq 45s linear infinite}
+#news .t span{padding:0 28px;white-space:nowrap}
+#news .t b{font-weight:500;padding-left:28px;opacity:.6}
+#news a{color:inherit;text-decoration:none;display:block;overflow:hidden;flex:1}
+header{top:36px!important}
+#prog{top:36px}
+</style>
+<div id="news" role="region" aria-label="News"><span class="lab"><i></i>NEWS</span><a href="#pakistan"><div class="t" id="newsT"></div></a></div>
 <div id="prog"></div>
 <header id="hd"><div class="wrap">
   <a class="logo" href="#top"><span>AMF<b>O</b>RD</span><small>BY AMMAD GILLANI</small></a>
@@ -114,6 +127,35 @@ body.ready .hero .fade{opacity:1;transform:none}
 @keyframes mq{to{transform:translateX(-50%)}}
 </style>
 <div class="mq"><div class="t" id="mq"></div></div>
+
+<style>
+.pk{position:relative;padding:clamp(80px,11vw,150px) 0;background:radial-gradient(ellipse at 80% 20%,rgba(1,65,28,.35),transparent 60%),#0b0f0c;overflow:hidden;border-bottom:1px solid rgba(182,154,112,.2)}
+.pk .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.pk .tag{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid rgba(182,154,112,.5);border-radius:999px;font-size:12px;letter-spacing:.24em;color:var(--g2)}
+.pk .tag i{width:7px;height:7px;border-radius:50%;background:#4fbf7a;animation:blink 1.4s infinite}
+.pk h2{margin:22px 0 22px}
+.pk p{color:#cfc8bb;font-size:17px;max-width:560px;margin:0 0 30px}
+.pk ul{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:rgba(182,154,112,.25)}
+.pk li{background:#0e130f;padding:24px 26px;display:flex;gap:18px;align-items:flex-start}
+.pk li b{font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:400;color:var(--g);line-height:1;min-width:46px}
+.pk li strong{display:block;font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:400;color:var(--iv)}
+.pk li span{font-size:14px;color:var(--mute)}
+.pk .moon{position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;box-shadow:-34px 24px 0 0 rgba(212,188,146,.08);pointer-events:none}
+@media(max-width:860px){.pk .wrap{grid-template-columns:1fr}}
+</style>
+<section class="pk" id="pakistan"><div class="moon"></div><div class="wrap">
+  <div class="rv">
+    <span class="tag"><i></i>COMING SOON · PAKISTAN EDITION</span>
+    <h2>Made in Pakistan for the world. <em>Now, made for Pakistan.</em></h2>
+    <p>Until now, every AMFORD piece has been crafted for our international customers. Very soon we bring the house home — a premium collection created for Pakistan, at special local prices, with an exclusive launch discount for our Pakistani customers.</p>
+    <a class="btn" id="pkwa" href="#" target="_blank" rel="noopener">JOIN THE LAUNCH LIST →</a>
+  </div>
+  <ul class="rv">
+    <li><b>01</b><div><strong>Premium, priced for Pakistan</strong><span>The same AMFORD quality at special local prices.</span></div></li>
+    <li><b>02</b><div><strong>Exclusive launch discount</strong><span>A special offer reserved for our Pakistani customers.</span></div></li>
+    <li><b>03</b><div><strong>Be the first to know</strong><span>Join the list on WhatsApp for early access on launch day.</span></div></li>
+  </ul>
+</div></section>
 
 <style>
 .cats{padding:clamp(90px,12vw,160px) 0}
@@ -512,6 +554,11 @@ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScrol
 hb.addEventListener('animationend',()=>{kbDone=true;hb.style.animation='none';hb.style.transform='scale(1.02)';onScroll()});
 onScroll();
 
+
+// news ticker + pakistan launch
+const NEWS=["NOW ANNOUNCING — The AMFORD Pakistan Edition is launching soon","Exclusive launch discounts for our Pakistani customers","Premium pieces at special local prices — Pakistan, this one is for you","Worldwide orders open now · Shipped with tracking to your door"];
+const nr=NEWS.map(t=>`<span>${t}<b>✦</b></span>`).join('');$('newsT').innerHTML=nr+nr;
+$('pkwa').href='https://wa.me/'+WA+'?text='+encodeURIComponent("Hello AMFORD, please add me to the Pakistan Edition launch list. Name: \nCity: ");
 $('wa').href='https://wa.me/'+WA;
 document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.href='mailto:'+EMAIL;a.textContent=EMAIL});
 $('femail').addEventListener('click',()=>{const f=$('f');if(!f.reportValidity())return;const v=id=>$(id).value;location.href=mailLink('Order: '+v('p'),`Hello AMFORD, I'd like to order:\nPiece: ${v('p')}\nSize: ${v('s')}\nQuantity: ${v('q')}\nName: ${v('n')}\nCountry: ${v('c')}\nNotes: ${v('m')}`);$('msg').textContent='Your email app should open with the order. If not, email us at '+EMAIL});
