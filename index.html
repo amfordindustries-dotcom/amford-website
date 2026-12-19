@@ -343,7 +343,8 @@ footer .row a{text-decoration:none}footer .row a:hover{color:var(--g)}
 
 <script>
 {
-const WA = "923206048424"; // AMFORD WhatsApp number: country code + number, no + or spaces
+const WA = "923206048424";
+const V = "3"; // bump when photos change // AMFORD WhatsApp number: country code + number, no + or spaces
 const P = [
   {n:"Signature Distressed Brown Leather Jacket",c:"Leather",i:"brown-leather",l:"A masterclass in old-money luxury. Full-grain leather with a rich aged patina, four flap pockets and timeless tailoring — every stitch, grain and patina tells a story of uncompromising quality.",p:800,d:"Full-grain leather, aged patina"},
   {n:"Heritage Distressed Leather Bomber",c:"Leather",i:"heritage-bomber",l:"Cut from premium full-grain leather with an authentic distressed finish. Structured collar, front closure with storm flap, dual chest flap pockets, ribbed knit cuffs and hem, and tonal AMFORD embroidery.",p:1330,d:"Storm flap, dual chest pockets"},
@@ -381,7 +382,7 @@ document.querySelectorAll('.tile').forEach((t,i)=>t.querySelector('.im').style.t
 function draw(){
   const list=P.filter(x=>cur==="All"||x.c===cur);
   grid.innerHTML=list.map((x,k)=>`
-  <article class="card"><div class="ph"><span class="tag">${x.c.toUpperCase()}</span><img src="img/${x.i}.jpg" alt="${x.n}" loading="lazy"><button data-n="${x.n}">ORDER NOW</button></div>
+  <article class="card"><div class="ph"><span class="tag">${x.c.toUpperCase()}</span><img src="img/${x.i}.jpg?v=${V}" alt="${x.n}" loading="lazy"><button data-n="${x.n}">ORDER NOW</button></div>
   <div class="in2"><div><h3>${x.n}</h3><div class="d">${x.d}</div></div><span class="n">$${x.p.toLocaleString('en-US')}</span></div></article>`).join('');
   grid.querySelectorAll('.card').forEach((c,k)=>{c.style.transitionDelay=(k%4)*.09+'s';io.observe(c)});
 }
@@ -394,7 +395,7 @@ document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>set
 const sizes=["XS","S","M","L","XL","XXL","Custom"]; let curP=null, curS="M";
 const pm=$('pm');
 function waLink(){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(`Hello AMFORD, I'd like to order:\nPiece: ${curP.n} ($${curP.p})\nSize: ${curS}\nQuantity: 1`)}
-function openP(n){curP=P.find(x=>x.n===n);if(!curP)return;$('pmi').src='img/'+curP.i+'.jpg';$('pmi').alt=curP.n;$('pmc').textContent=curP.c.toUpperCase();$('pmn').textContent=curP.n;$('pmp').textContent='$'+curP.p.toLocaleString('en-US');$('pml').textContent=curP.l;
+function openP(n){curP=P.find(x=>x.n===n);if(!curP)return;$('pmi').src='img/'+curP.i+'.jpg?v='+V;$('pmi').alt=curP.n;$('pmc').textContent=curP.c.toUpperCase();$('pmn').textContent=curP.n;$('pmp').textContent='$'+curP.p.toLocaleString('en-US');$('pml').textContent=curP.l;
  $('pms').innerHTML=sizes.map(z=>`<button class="${z===curS?'on':''}">${z}</button>`).join('');$('pmw').href=waLink();pm.classList.add('on');document.body.style.overflow='hidden'}
 function closeP(){pm.classList.remove('on');document.body.style.overflow=''}
 $('pms').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;curS=e.target.textContent;[...$('pms').children].forEach(b=>b.classList.toggle('on',b===e.target));$('pmw').href=waLink()});
