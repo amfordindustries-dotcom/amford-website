@@ -479,6 +479,17 @@ footer .row a{text-decoration:none}footer .row a:hover{color:var(--g)}
 #pm small{color:var(--mute);font-size:13px}
 @media(max-width:760px){#pm .box{grid-template-columns:1fr}#pm img{min-height:0;aspect-ratio:3/4;height:auto}}
 @media (prefers-reduced-motion:reduce){#pm .tx>*{opacity:1;transform:none}#pm img{transform:none}}
+
+/* final mobile overrides */
+@media(max-width:860px){
+ .hero{height:auto!important;min-height:100svh!important;padding-top:240px!important;display:flex;align-items:flex-end}
+ .hero .c{padding-bottom:48px!important}
+}
+@media(max-width:700px){
+ .hero h1{font-size:clamp(40px,11.5vw,58px)!important;line-height:1.06!important;max-width:none}
+ .hero .eyebrow{margin-bottom:14px}
+ .hero p{font-size:15.5px!important}
+}
 </style>
 <div id="pm" role="dialog" aria-modal="true" aria-label="Product details"><div class="box" id="pmb"><button class="x" id="pmx" aria-label="Close">✕</button>
 <div class="imw"><img id="pmi" alt=""></div><div class="tx"><div class="eyebrow" id="pmc"></div><h3 id="pmn"></h3><div class="pr" id="pmp"></div><p id="pml"></p>
