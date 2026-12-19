@@ -56,7 +56,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .logo b{color:var(--g);font-weight:400}
 .logo{display:flex;flex-direction:column;align-items:center;line-height:1}
 .logo small{font-family:Jost,sans-serif;font-size:10px;letter-spacing:.32em;color:var(--g);margin-top:6px;padding-left:.32em;white-space:nowrap}
-nav{display:flex;gap:34px;font-size:14px;font-weight:500;letter-spacing:.18em}
+nav{display:flex;gap:28px;font-size:14px;font-weight:500;letter-spacing:.18em}
 nav a{text-decoration:none;position:relative;padding:6px 0;color:var(--iv);text-shadow:0 1px 8px rgba(0,0,0,.6)}
 nav a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--g);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
 nav a:hover::after{transform:scaleX(1);transform-origin:left}
@@ -66,7 +66,7 @@ header .btn{padding:11px 22px;font-size:12px}
 <div id="prog"></div>
 <header id="hd"><div class="wrap">
   <a class="logo" href="#top"><span>AMF<b>O</b>RD</span><small>BY AMMAD GILLANI</small></a>
-  <nav><a href="#collection">COLLECTION</a><a href="#house">THE HOUSE</a><a href="#shipping">SHIPPING</a><a href="#faq">FAQ</a></nav>
+  <nav><a href="#collection">COLLECTION</a><a href="#house">THE HOUSE</a><a href="#ceo">OUR CEO</a><a href="#shipping">SHIPPING</a><a href="#faq">FAQ</a></nav>
   <a class="btn" href="#order">ORDER</a>
 </div></header>
 
@@ -188,6 +188,39 @@ body.ready .hero .fade{opacity:1;transform:none}
 </div></section>
 
 <style>
+.ceo{position:relative;padding:clamp(90px,12vw,170px) 0;background:linear-gradient(180deg,var(--k),#16120d 60%,var(--k));overflow:hidden}
+.ceo::before{content:"\201C";position:absolute;top:-.12em;left:50%;transform:translateX(-50%);font-family:"Cormorant Garamond",serif;font-size:clamp(260px,40vw,520px);line-height:1;color:rgba(182,154,112,.07);pointer-events:none}
+.ceo .wrap{position:relative;max-width:900px}
+.ceo .eyebrow{justify-content:center}.ceo .eyebrow::after{content:"";width:36px;height:1px;background:var(--g)}
+.ceo h2{text-align:center;margin:22px 0 48px}
+.ceo .letter{font-family:"Cormorant Garamond",serif;font-size:clamp(20px,2.2vw,25px);line-height:1.6;color:#e4ddd0}
+.ceo .letter p{margin:0 0 22px}
+.ceo .letter p:first-child::first-letter{float:left;font-size:4.2em;line-height:.8;padding:6px 12px 0 0;color:var(--g)}
+.ceo .pillars3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(182,154,112,.25);margin:44px 0}
+.ceo .pillars3 div{background:#14110d;padding:24px 20px;text-align:center}
+.ceo .pillars3 b{display:block;font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:400;color:var(--g2);margin-bottom:4px}
+.ceo .pillars3 span{font-size:14px;color:var(--mute)}
+.ceo .sign{display:flex;align-items:center;gap:22px;margin-top:40px;justify-content:center;text-align:left}
+.ceo .mono{width:74px;height:74px;border-radius:50%;border:1px solid var(--g);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--g);flex:none}
+.ceo .sig{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:38px;color:var(--iv);line-height:1}
+.ceo .role{font-size:12px;letter-spacing:.28em;color:var(--g);margin-top:8px}
+@media(max-width:700px){.ceo .pillars3{grid-template-columns:1fr}}
+</style>
+<section class="ceo" id="ceo"><div class="wrap">
+  <div class="eyebrow rv">A LETTER FROM OUR CEO</div>
+  <h2 class="rv">From Pakistan, <em>to the world.</em></h2>
+  <div class="letter rv">
+    <p>Dear friend of AMFORD,</p>
+    <p>Pakistan has always made some of the finest leather and textiles in the world — yet for too long, the craftsmen behind them have worked without a name the world could know. AMFORD was founded to change that.</p>
+    <p>Every piece you see here is designed with intention and made by skilled hands in Pakistan: chosen leathers, refined wools and heavyweight knits, finished with the care of a tailor rather than the speed of a factory. We would rather make fewer pieces, made properly, than many made carelessly.</p>
+    <p>You can order with confidence. Before you pay, we confirm your size, price and delivery personally on WhatsApp or email. Every order is packed with care and shipped with tracking to your door, wherever you are in the world. And if something isn't right, you speak directly to us — not to a call centre.</p>
+    <p>My mission is simple: to take Pakistani craftsmanship to every corner of the world, and to prove that luxury can be made here, with honesty and pride. Thank you for being part of that journey.</p>
+  </div>
+  <div class="pillars3 rv"><div><b>Trust</b><span>Every order confirmed personally before you pay</span></div><div><b>Quality</b><span>Chosen materials, hand-finished in Pakistan</span></div><div><b>Worldwide</b><span>Tracked delivery to your door</span></div></div>
+  <div class="sign rv"><div class="mono">AG</div><div><div class="sig">Ammad Gillani</div><div class="role">FOUNDER &amp; CEO, AMFORD INDUSTRIES</div></div></div>
+</div></section>
+
+<style>
 .craft{background:var(--k2);padding:clamp(90px,12vw,160px) 0;border-top:1px solid rgba(182,154,112,.15)}
 .craft .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);align-items:start}
 .craft .stick{position:sticky;top:110px;aspect-ratio:4/5;overflow:hidden}
@@ -293,7 +326,7 @@ textarea{min-height:90px;resize:vertical}
   <div class="rv">
     <div class="eyebrow">PRIVATE ORDERS</div>
     <h2 style="margin:20px 0 24px">Order or <em>request a quote.</em></h2>
-    <p class="l">Complete the form and WhatsApp opens with your order ready to send. Our team replies personally, usually within a few hours.</p>
+    <p class="l">Complete the form and send it on WhatsApp or by email — your order is written for you. Our team replies personally, usually within a few hours.</p>
     <div class="contact">
       <div><span>WHATSAPP</span><a id="wa" href="#">+92 320 6048424</a></div>
       <div><span>EMAIL</span><a href="mailto:info@amfordindustries.com">info@amfordindustries.com</a></div>
@@ -307,7 +340,7 @@ textarea{min-height:90px;resize:vertical}
     <label>SIZE<select id="s"><option>XS</option><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option><option>Made to measure</option></select></label>
     <label>QUANTITY<input id="q" type="number" min="1" value="1"></label>
     <label class="full">NOTES<textarea id="m" placeholder="Colour, measurements, custom details or wholesale enquiry"></textarea></label>
-    <div class="full"><button class="btn" type="submit">SEND ON WHATSAPP →</button><p id="msg"></p></div>
+    <div class="full" style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" type="submit">SEND ON WHATSAPP →</button><button class="btn line" type="button" id="femail">SEND BY EMAIL ✉</button></div><p id="msg" class="full"></p>
   </form>
 </div></section>
 
@@ -319,7 +352,7 @@ footer .row a{text-decoration:none}footer .row a:hover{color:var(--g)}
 </style>
 <footer><div class="wrap">
   <div class="big rv">AMFORD</div>
-  <div class="row"><span>© 2026 AMFORD Industries · Timeless style, modern luxury</span><span><a href="#collection">Collection</a> · <a href="#order">Order</a> · <a href="https://www.instagram.com/amford.industries/">Instagram</a></span></div>
+  <div class="row"><span>© 2026 AMFORD Industries · Founder &amp; CEO Ammad Gillani</span><span><a href="#collection">Collection</a> · <a href="#order">Order</a> · <a href="https://www.instagram.com/amford.industries/">Instagram</a></span></div>
 </div></footer>
 <style>
 .card{cursor:pointer;perspective:900px}
@@ -371,12 +404,14 @@ footer .row a{text-decoration:none}footer .row a:hover{color:var(--g)}
 <div class="imw"><img id="pmi" alt=""></div><div class="tx"><div class="eyebrow" id="pmc"></div><h3 id="pmn"></h3><div class="pr" id="pmp"></div><p id="pml"></p>
 <div><small>SELECT SIZE</small><div class="sz" id="pms"></div></div>
 <a class="btn" id="pmw" href="#" target="_blank" rel="noopener">ORDER ON WHATSAPP →</a>
+<a class="btn line" id="pme" href="#">ORDER BY EMAIL ✉</a>
 <small>Shipping to your country is confirmed on WhatsApp before you pay.</small></div></div></div>
 
 <script>
 {
 const WA = "923206048424";
-const V = "20"; // bump when photos change // AMFORD WhatsApp number: country code + number, no + or spaces
+const V = "20";
+const EMAIL = "info@amfordindustries.com"; // order email // bump when photos change // AMFORD WhatsApp number: country code + number, no + or spaces
 const P = [
   {n:"Signature Distressed Brown Leather Jacket",c:"Leather",i:"brown-leather",l:"A masterclass in old-money luxury. Full-grain leather with a rich aged patina, four flap pockets and timeless tailoring — every stitch, grain and patina tells a story of uncompromising quality.",p:800,d:"Full-grain leather, aged patina"},
   {n:"Heritage Distressed Leather Bomber",c:"Leather",i:"heritage-bomber",l:"Cut from premium full-grain leather with an authentic distressed finish. Structured collar, front closure with storm flap, dual chest flap pockets, ribbed knit cuffs and hem, and tonal AMFORD embroidery.",p:1330,d:"Storm flap, dual chest pockets"},
@@ -433,18 +468,20 @@ document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>set
 // product popup
 const sizes=["XS","S","M","L","XL","XXL","Custom"]; let curP=null, curS="M";
 const pm=$('pm');
+function orderText(){return `Hello AMFORD, I'd like to order:\nPiece: ${curP.n} (${fmt(curP.p)}${CUR==='USD'?'':' / $'+curP.p})\nSize: ${curS}\nQuantity: 1`}
+function mailLink(subj,body){return 'mailto:'+EMAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body)}
 function waLink(){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(`Hello AMFORD, I'd like to order:\nPiece: ${curP.n} (${fmt(curP.p)}${CUR==='USD'?'':' / $'+curP.p})\nSize: ${curS}\nQuantity: 1`)}
 let fromEl=null;
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function openP(n,src){curP=P.find(x=>x.n===n);if(!curP)return;fromEl=src||null;$('pmi').src='img/'+curP.i+'.jpg?v='+V;$('pmi').alt=curP.n;$('pmc').textContent=curP.c.toUpperCase();$('pmn').textContent=curP.n;$('pmp').textContent=fmt(curP.p);$('pml').textContent=curP.l;
- $('pms').innerHTML=sizes.map(z=>`<button class="${z===curS?'on':''}">${z}</button>`).join('');$('pmw').href=waLink();
+ $('pms').innerHTML=sizes.map(z=>`<button class="${z===curS?'on':''}">${z}</button>`).join('');$('pmw').href=waLink();$('pme').href=mailLink('Order: '+curP.n,orderText()+'\nName:\nCountry:\nDelivery address:');
  const box=$('pmb');pm.classList.add('on');document.body.style.overflow='hidden';box.scrollTop=0;
  if(fromEl&&!RM){const f=fromEl.getBoundingClientRect(),t=box.getBoundingClientRect();box.classList.remove('fly');box.style.transform=`translate(${f.left-t.left}px,${f.top-t.top}px) scale(${f.width/t.width},${f.height/t.height})`;box.offsetWidth;box.classList.add('fly');box.style.transform='none'}
  requestAnimationFrame(()=>pm.classList.add('show'))}
 function closeP(){const box=$('pmb');pm.classList.remove('show');
  const end=()=>{pm.classList.remove('on');box.classList.remove('fly');box.style.transform='';box.style.opacity='';document.body.style.overflow=''};
  if(fromEl&&!RM&&document.contains(fromEl)){const f=fromEl.getBoundingClientRect(),t=box.getBoundingClientRect();box.classList.add('fly');box.style.transform=`translate(${f.left-t.left}px,${f.top-t.top}px) scale(${f.width/t.width},${f.height/t.height})`;box.style.opacity='0';setTimeout(end,650)}else setTimeout(end,RM?0:350)}
-$('pms').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;curS=e.target.textContent;[...$('pms').children].forEach(b=>b.classList.toggle('on',b===e.target));$('pmw').href=waLink()});
+$('pms').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;curS=e.target.textContent;[...$('pms').children].forEach(b=>b.classList.toggle('on',b===e.target));$('pmw').href=waLink();$('pme').href=mailLink('Order: '+curP.n,orderText()+'\nName:\nCountry:\nDelivery address:')});
 $('pmx').addEventListener('click',closeP);pm.addEventListener('click',e=>{if(e.target===pm)closeP()});addEventListener('keydown',e=>{if(e.key==='Escape')closeP()});
 grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;openP(c.querySelector('[data-n]').dataset.n,c.querySelector('.ph'))});
 // 3D tilt on hover (mouse only)
@@ -476,6 +513,8 @@ hb.addEventListener('animationend',()=>{kbDone=true;hb.style.animation='none';hb
 onScroll();
 
 $('wa').href='https://wa.me/'+WA;
+document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.href='mailto:'+EMAIL;a.textContent=EMAIL});
+$('femail').addEventListener('click',()=>{const f=$('f');if(!f.reportValidity())return;const v=id=>$(id).value;location.href=mailLink('Order: '+v('p'),`Hello AMFORD, I'd like to order:\nPiece: ${v('p')}\nSize: ${v('s')}\nQuantity: ${v('q')}\nName: ${v('n')}\nCountry: ${v('c')}\nNotes: ${v('m')}`);$('msg').textContent='Your email app should open with the order. If not, email us at '+EMAIL});
 $('f').addEventListener('submit',e=>{
   e.preventDefault();
   const v=id=>$(id).value;
