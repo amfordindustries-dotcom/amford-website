@@ -317,27 +317,50 @@ footer .row a{text-decoration:none}footer .row a:hover{color:var(--g)}
   <div class="big rv">AMFORD</div>
   <div class="row"><span>© 2026 AMFORD Industries · Timeless style, modern luxury</span><span><a href="#collection">Collection</a> · <a href="#order">Order</a> · <a href="https://www.instagram.com/amford.industries/">Instagram</a></span></div>
 </div></footer>
+<style>
+.card{cursor:pointer}
+#pm{position:fixed;inset:0;z-index:150;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(5,5,5,.78);backdrop-filter:blur(8px)}
+#pm.on{display:flex}
+#pm .box{background:var(--k2);border:1px solid rgba(182,154,112,.3);width:min(980px,100%);max-height:92svh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;animation:pop .6s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.98)}}
+#pm img{width:100%;height:100%;object-fit:cover;min-height:360px}
+#pm .tx{padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;gap:14px}
+#pm h3{font-size:clamp(30px,3.4vw,42px)}
+#pm .pr{font-family:"Cormorant Garamond",serif;font-size:34px;color:var(--g2)}
+#pm p{margin:0;color:#cfc8bb}
+#pm .sz{display:flex;flex-wrap:wrap;gap:8px}
+#pm .sz button{font:400 14px Jost,sans-serif;min-width:48px;min-height:44px;padding:0 12px;background:transparent;color:var(--iv);border:1px solid rgba(242,237,227,.3);cursor:pointer}
+#pm .sz button.on{background:var(--g);color:var(--k);border-color:var(--g)}
+#pm .x{position:absolute;top:18px;right:18px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(242,237,227,.4);background:rgba(13,13,13,.7);color:var(--iv);font-size:22px;cursor:pointer}
+#pm small{color:var(--mute);font-size:13px}
+@media(max-width:760px){#pm .box{grid-template-columns:1fr}#pm img{min-height:0;aspect-ratio:3/4;height:auto}}
+</style>
+<div id="pm" role="dialog" aria-modal="true" aria-label="Product details"><button class="x" id="pmx" aria-label="Close">✕</button><div class="box">
+<img id="pmi" alt=""><div class="tx"><div class="eyebrow" id="pmc"></div><h3 id="pmn"></h3><div class="pr" id="pmp"></div><p id="pml"></p>
+<div><small>SELECT SIZE</small><div class="sz" id="pms"></div></div>
+<a class="btn" id="pmw" href="#" target="_blank" rel="noopener">ORDER ON WHATSAPP →</a>
+<small>Shipping to your country is confirmed on WhatsApp before you pay.</small></div></div></div>
 
 <script>
 {
 const WA = "923206048424"; // AMFORD WhatsApp number: country code + number, no + or spaces
 const P = [
-  {n:"Signature Distressed Brown Leather Jacket",c:"Leather",i:"brown-leather",p:800,d:"Full-grain leather, aged patina"},
-  {n:"Heritage Distressed Leather Bomber",c:"Leather",i:"heritage-bomber",p:1330,d:"Storm flap, dual chest pockets"},
-  {n:"Vintage-Brown Leather Jacket",c:"Leather",i:"vintage-jacket",p:1666,d:"Weather-ready, aged patina"},
-  {n:"Luxury Leather Coat",c:"Leather",i:"leather-coat",p:999,d:"Heritage styling, refined tailoring"},
-  {n:"Asymmetric Leather Jacket",c:"Leather",i:"leather-wrap",p:200,d:"Black leather, wrap front"},
-  {n:"Signature Navy Wool Coat",c:"Outerwear",i:"navy-coat",p:300,d:"Tailored wool, quiet luxury"},
-  {n:"Burgundy Long Coat",c:"Outerwear",i:"burgundy-coat",p:800,d:"Refined wool texture"},
-  {n:"Quilted Puffer Jacket",c:"Outerwear",i:"puffer",p:500,d:"Cold-weather warmth, sharp silhouette"},
-  {n:"Ladies Winter Coat",c:"Outerwear",i:"trench",p:400,d:"Longline cut, belted waist"},
-  {n:"Premium Tennis Knit Sweater",c:"Knitwear",i:"tennis-knit",p:333,d:"Cream knit, green and navy trims"},
-  {n:"Winter Knit Polo — Olive",c:"Knitwear",i:"olive-polo",p:200,d:"Heavyweight cable knit, gold AF emblem"},
-  {n:"Riviera Stripe Polo",c:"Knitwear",i:"stripe-polo",p:150,d:"Ivory knit, olive stripe"},
-  {n:"Club Knit Polo",c:"Knitwear",i:"club-polo",p:150,d:"Sand knit, olive trims"},
-  {n:"Signature Varsity Knit Polo",c:"Knitwear",i:"varsity-polo",p:150,d:"Navy and red tipping, engraved buttons"},
-  {n:"Sovereign Minimalist Hoodie",c:"Essentials",i:"hoodie",p:666,d:"Ultra-heavyweight cotton, tonal branding"},
-  {n:"Cotton-Blend Jersey Robe",c:"Essentials",i:"robe",p:222,d:"Shawl collar, ivory piping · Blue / White"}
+  {n:"Signature Distressed Brown Leather Jacket",c:"Leather",i:"brown-leather",l:"A masterclass in old-money luxury. Full-grain leather with a rich aged patina, four flap pockets and timeless tailoring — every stitch, grain and patina tells a story of uncompromising quality.",p:800,d:"Full-grain leather, aged patina"},
+  {n:"Heritage Distressed Leather Bomber",c:"Leather",i:"heritage-bomber",l:"Cut from premium full-grain leather with an authentic distressed finish. Structured collar, front closure with storm flap, dual chest flap pockets, ribbed knit cuffs and hem, and tonal AMFORD embroidery.",p:1330,d:"Storm flap, dual chest pockets"},
+  {n:"Vintage-Brown Leather Jacket",c:"Leather",i:"vintage-jacket",l:"Crafted for the elements, built for character. Authentic aged patina, corduroy collar, weather-defying warmth and timeless old-money elegance — designed for those who forge their own path.",p:1666,d:"Weather-ready, aged patina"},
+  {n:"Luxury Leather Coat",c:"Leather",i:"leather-coat",l:"An exquisite piece of old-money craftsmanship. Heritage styling with refined tailoring and an unmatched silhouette that exudes quiet luxury.",p:999,d:"Heritage styling, refined tailoring"},
+  {n:"Asymmetric Leather Jacket",c:"Leather",i:"leather-wrap",l:"A modern statement in smooth black-brown leather. Asymmetric wrap front, stand collar and clean minimalist lines.",p:200,d:"Black leather, wrap front"},
+  {n:"Signature Navy Wool Coat",c:"Outerwear",i:"navy-coat",l:"Elegance is never an accident — it's a signature. Tailored navy wool for those who let their presence speak. Timeless by design.",p:300,d:"Tailored wool, quiet luxury"},
+  {n:"Burgundy Long Coat",c:"Outerwear",i:"burgundy-coat",l:"Uncompromising tailoring, refined wool texture and an understated old-money aesthetic. Designed to command the room without saying a word.",p:800,d:"Refined wool texture"},
+  {n:"Quilted Puffer Jacket",c:"Outerwear",i:"puffer",l:"Structured tailoring meets cold-weather warmth. Quilted construction with sharp silhouettes, clean finishes and effortless everyday poise.",p:500,d:"Cold-weather warmth, sharp silhouette"},
+  {n:"Ladies Winter Coat",c:"Outerwear",i:"trench",l:"Timeless old-money elegance for her. A graceful longline cut, belted waist, premium tailoring and understated AMFORD detailing.",p:400,d:"Longline cut, belted waist"},
+  {n:"Premium Tennis Knit Sweater",c:"Knitwear",i:"tennis-knit",l:"Cream-white knit with textured horizontal detailing, green and navy contrast trims and refined Polo Tennis embroidery. Classic country-club elegance.",p:333,d:"Cream knit, green and navy trims"},
+  {n:"Winter Knit Polo — Olive",c:"Knitwear",i:"olive-polo",l:"Premium heavyweight knit in deep olive with a chevron cable pattern, ribbed collar, refined button placket and a subtle gold AF emblem.",p:200,d:"Heavyweight cable knit, gold AF emblem"},
+  {n:"Riviera Stripe Polo",c:"Knitwear",i:"stripe-polo",l:"Ivory knit polo with a bold olive vertical stripe, contrast collar and cuffs, and AF embroidery. Made for sunny days and smart-casual style.",p:150,d:"Ivory knit, olive stripe"},
+  {n:"Club Knit Polo",c:"Knitwear",i:"club-polo",l:"Soft sand-tone knit polo with olive collar and cuff tipping and a subtle AF emblem. Effortless everyday luxury.",p:150,d:"Sand knit, olive trims"},
+  {n:"Signature Varsity Knit Polo",c:"Knitwear",i:"varsity-polo",l:"Textured ivory knit with navy and burgundy tipping, custom engraved AF buttons and embroidered logo. Subtle detail, lasting impression.",p:150,d:"Navy and red tipping, engraved buttons"},
+  {n:"Sovereign Minimalist Hoodie",c:"Essentials",i:"hoodie",l:"Silence speaks louder than logos. Ultra-heavyweight cotton with subtle tonal branding — limited pieces worldwide.",p:666,d:"Ultra-heavyweight cotton, tonal branding"},
+  {n:"Cotton-Blend Jersey Robe",c:"Essentials",i:"robe",l:"Ultra-soft premium cotton-blend jersey with an elegant shawl collar, ivory piping, tailored waist belt and gold-tone AMFORD embroidery. Colours: blue / white.",p:222,d:"Shawl collar, ivory piping · Blue / White"}
 ];
 const $ = id => document.getElementById(id);
 const grid=$('grid'), fl=$('filters'), sel=$('p');
@@ -366,7 +389,17 @@ function setCat(c){cur=c;[...fl.children].forEach(b=>b.classList.toggle('on',b.t
 fl.innerHTML=cats.map(c=>`<button class="${c===cur?'on':''}">${c.toUpperCase()}</button>`).join('');
 fl.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;setCat(cats.find(c=>c.toUpperCase()===e.target.textContent))});
 document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>setCat(t.dataset.cat)));
-grid.addEventListener('click',e=>{const n=e.target.dataset?.n;if(!n)return;sel.value=n;$('order').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('n').focus({preventScroll:true}),900)});
+
+// product popup
+const sizes=["XS","S","M","L","XL","XXL","Custom"]; let curP=null, curS="M";
+const pm=$('pm');
+function waLink(){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(`Hello AMFORD, I'd like to order:\nPiece: ${curP.n} ($${curP.p})\nSize: ${curS}\nQuantity: 1`)}
+function openP(n){curP=P.find(x=>x.n===n);if(!curP)return;$('pmi').src='img/'+curP.i+'.jpg';$('pmi').alt=curP.n;$('pmc').textContent=curP.c.toUpperCase();$('pmn').textContent=curP.n;$('pmp').textContent='$'+curP.p.toLocaleString('en-US');$('pml').textContent=curP.l;
+ $('pms').innerHTML=sizes.map(z=>`<button class="${z===curS?'on':''}">${z}</button>`).join('');$('pmw').href=waLink();pm.classList.add('on');document.body.style.overflow='hidden'}
+function closeP(){pm.classList.remove('on');document.body.style.overflow=''}
+$('pms').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;curS=e.target.textContent;[...$('pms').children].forEach(b=>b.classList.toggle('on',b===e.target));$('pmw').href=waLink()});
+$('pmx').addEventListener('click',closeP);pm.addEventListener('click',e=>{if(e.target===pm)closeP()});addEventListener('keydown',e=>{if(e.key==='Escape')closeP()});
+grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;openP(c.querySelector('[data-n]').dataset.n)});
 sel.innerHTML=P.map(x=>`<option value="${x.n}">${x.n} — $${x.p}</option>`).join('')+'<option>Custom design</option><option>Wholesale / bulk order</option>';
 draw();
 
