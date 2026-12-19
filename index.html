@@ -199,7 +199,7 @@ body.ready .hero .fade{opacity:1;transform:none}
 .scroll i::after{content:"";position:absolute;inset:0;background:var(--g);animation:drip 2.2s var(--ease) infinite}
 @keyframes drip{0%{transform:translateY(-100%)}100%{transform:translateY(100%)}}
 @media(max-width:700px){.scroll{display:none}}
-@media(min-width:901px){.hero .bg{inset:-4% -4% -4% 38%;background-position:center 40%}.hero{background:#1a120c}}
+@media(min-width:901px){.hero .bg{inset:-4%;background-position:center 35%}}
 </style>
 <section class="hero" id="top">
   <div class="bg" id="herobg"></div>
@@ -547,6 +547,8 @@ footer .row a{text-decoration:none}footer .row a:hover{color:var(--g)}
  .hero .eyebrow{margin-bottom:14px}
  .hero p{font-size:15.5px!important}
 }
+
+html,body{overflow-x:clip;max-width:100%}
 </style>
 <div id="pm" role="dialog" aria-modal="true" aria-label="Product details"><div class="box" id="pmb"><button class="x" id="pmx" aria-label="Close">✕</button>
 <div class="imw"><img id="pmi" alt=""></div><div class="tx"><div class="eyebrow" id="pmc"></div><h3 id="pmn"></h3><div class="pr" id="pmp"></div><p id="pml"></p>
