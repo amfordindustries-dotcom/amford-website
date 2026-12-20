@@ -270,6 +270,29 @@ footer .big .ftm{display:block;width:clamp(70px,9vw,120px);height:auto;margin:0 
 #bagFront small{font:500 8px Jost,sans-serif;letter-spacing:.24em;color:#8a6f45}
 .bagfly{position:fixed;z-index:401;pointer-events:none;object-fit:contain;transform-origin:0 0}
 </style>
+<style>
+.rl-mb,.rl-count{display:none}
+@media(max-width:860px){
+ .rail{cursor:auto;padding-top:26px}
+ .rl-dk{display:none}.rl-mb{display:block}
+ .rl-track{scroll-snap-type:x mandatory;gap:6vw;padding:0 22vw}
+ .rl-it{scroll-snap-align:center;animation:swayIdle 5s ease-in-out infinite}
+ .rl-it:hover{animation:swayIdle 5s ease-in-out infinite}
+ .rl-it img{height:min(52vh,380px);max-width:62vw;object-fit:contain}
+ .rl-it .lb{opacity:1;transform:none;white-space:normal;max-width:60vw;font-size:10px;line-height:1.5;margin-top:14px}
+ .rl-it.cur .lb{color:#111}
+ .rl-count{display:block;text-align:center;font:500 11px Jost,sans-serif;letter-spacing:.3em;color:#393939;margin-top:16px}
+ .rl-count b{color:#9e2b25;font-weight:600}
+ .rl-foot{margin-top:18px}
+ .rl-title{font-size:clamp(54px,16vw,80px)}
+ .rl-mb .sw{display:inline-block;color:#9e2b25;animation:swh 1.4s ease-in-out infinite}
+ .rf-row{position:sticky;bottom:0;background:rgba(242,237,227,.97);padding:12px 0;z-index:2}
+ .rf-add{height:52px}
+ .rf-sizes button{height:44px}
+}
+@keyframes swayIdle{0%,100%{transform:rotate(0)}30%{transform:rotate(1.2deg)}70%{transform:rotate(-1deg)}}
+@keyframes swh{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+</style>
 </head>
 <body>
 <div class="grain"></div>
@@ -488,8 +511,8 @@ body.ready .hero .fade{opacity:1;transform:none}
 <section class="rail" id="rail">
  <div class="rl-top wrap"><span>AMFORD · AUTUMN–WINTER 2026</span><span>LAHORE · PAKISTAN</span></div>
  <div class="rl-bar"></div>
- <div class="rl-track" id="rlTrack"></div>
- <div class="rl-foot wrap"><h2 class="rl-title">The Rail</h2><p>CLICK A PIECE TO TAKE IT DOWN<br>DRAG THE RAIL TO BROWSE · HANG IT BACK WHEN YOU'RE DONE</p></div>
+ <div class="rl-track" id="rlTrack"></div><div class="rl-count" id="rlCount"><b>01</b> / 16</div>
+ <div class="rl-foot wrap"><h2 class="rl-title">The Rail</h2><p class="rl-dk">CLICK A PIECE TO TAKE IT DOWN<br>DRAG THE RAIL TO BROWSE · HANG IT BACK WHEN YOU'RE DONE</p><p class="rl-mb">TAP A PIECE TO TAKE IT DOWN<br>SWIPE THE RAIL TO BROWSE <span class="sw">→</span></p></div>
 </section>
 <div id="rlCur" aria-hidden="true">VIEW</div>
 <div id="rlFocus" aria-hidden="true">
@@ -1041,6 +1064,10 @@ function bagDrop(src,rect){
   addC(x.n,cs2,q);badge();bagDrop(img.src,r);img.style.visibility='hidden';toast('ADDED TO BAG ✓');
   setTimeout(()=>{img.style.visibility='';fc.classList.remove('on');fc.setAttribute('aria-hidden','true');rail.classList.remove('dim');srcEl.classList.remove('taken');document.body.style.overflow='';ci=-1},1300)});
 })();
+
+/* rail counter (mobile) */
+(function(){const tr=$('rlTrack'),ct=$('rlCount');if(!tr||!ct)return;const its=[...tr.children];ct.innerHTML=`<b>01</b> / ${String(its.length).padStart(2,'0')}`;
+ let t;tr.addEventListener('scroll',()=>{cancelAnimationFrame(t);t=requestAnimationFrame(()=>{const c=tr.getBoundingClientRect().left+tr.clientWidth/2;let bi=0,bd=1e9;its.forEach((el,i)=>{const r=el.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-c);if(d<bd){bd=d;bi=i}});its.forEach((el,i)=>el.classList.toggle('cur',i===bi));ct.innerHTML=`<b>${String(bi+1).padStart(2,'0')}</b> / ${String(its.length).padStart(2,'0')}`})},{passive:true})})();
 const mb=$('mb'),setM=o=>{document.body.classList.toggle('mopen',o);mb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
 mb.addEventListener('click',()=>setM(!document.body.classList.contains('mopen')));
 $('mnav').addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});
