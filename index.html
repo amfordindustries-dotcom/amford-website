@@ -1034,27 +1034,25 @@ document.querySelectorAll('section:not(.hero):not(.sedit) h2').forEach(h=>{
 })();
 
 
-/* ===== SOUND (Web Audio, synthesized, very soft) ===== */
-const SFX=(()=>{let ctx=null,on=true,noise=null;try{on=localStorage.getItem('amf-snd')!=='0'}catch(e){}
+/* ===== SOUND (real recorded cloth & leather foley, CC0 by Kenney.nl) ===== */
+const SFX=(()=>{let ctx=null,on=true;const bufs={},names=['cloth1','cloth2','cloth3','cloth4','handleSmallLeather','dropLeather'];try{on=localStorage.getItem('amf-snd')!=='0'}catch(e){}
  const btn=$('snd');const paint=()=>{btn.classList.toggle('off',!on);btn.setAttribute('aria-label',on?'Sound on':'Sound off')};paint();
- const ac=()=>{if(!ctx){try{ctx=new (window.AudioContext||window.webkitAudioContext)();const b=ctx.createBuffer(1,ctx.sampleRate*.6,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;noise=b}catch(e){return null}}if(ctx.state==='suspended')ctx.resume();return ctx};
- const env=(g,t,a,peak,dec)=>{g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+dec)};
- const tone=(f,peak,dec,type='sine',delay=0)=>{const c=ac();if(!c||!on)return;const t=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);env(g,t,.004,peak,dec);o.connect(g).connect(c.destination);o.start(t);o.stop(t+dec+.05)};
- const nz=(f1,f2,q,peak,dur,delay=0,type='bandpass')=>{const c=ac();if(!c||!on||!noise)return;const t=c.currentTime+delay,s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();s.buffer=noise;fl.type=type;fl.Q.value=q;fl.frequency.setValueAtTime(f1,t);fl.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+dur*.3);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);s.connect(fl).connect(g).connect(c.destination);s.start(t);s.stop(t+dur+.05)};
- let lastClink=0;
+ let loading=null;
+ const ac=()=>{if(!ctx){try{ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(ctx.state==='suspended')ctx.resume();
+  if(!loading)loading=Promise.all(names.map(n=>fetch('sfx/'+n+'.mp3?v=1').then(r=>r.arrayBuffer()).then(a=>new Promise((res)=>ctx.decodeAudioData(a,b=>{bufs[n]=b;res()},()=>res()))).catch(()=>{})));return ctx};
+ const play=(n,vol=.35,rate=1,delay=0)=>{if(!on)return;const c=ac();if(!c||!bufs[n])return;const s=c.createBufferSource(),g=c.createGain();s.buffer=bufs[n];s.playbackRate.value=rate;g.gain.value=vol;s.connect(g).connect(c.destination);s.start(c.currentTime+delay)};
+ const rnd=a=>a[Math.floor(Math.random()*a.length)],jit=()=>.92+Math.random()*.16;
+ ['pointerdown','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{if(on)ac()},{once:true,passive:true}));
+ let last=0;
  const api={
-  click:()=>{tone(1900,.035,.035,'triangle')},
-  clink:()=>{const n=performance.now();if(n-lastClink<120)return;lastClink=n;
-   const hit=(d)=>{const v=.85+Math.random()*.3;nz(2400*v,1800*v,2.2,.05,.028,d);tone(780*v,.018,.035,'triangle',d);tone(1560*v,.006,.02,'triangle',d)};
-   hit(0);if(Math.random()<.6)hit(.045+Math.random()*.035)},
-  swish:(up=true)=>{nz(up?500:2200,up?2600:500,1.1,.07,.32)},
-  rustle:()=>{nz(1800,900,.8,.05,.18);nz(2600,1400,.8,.04,.16,.09)},
-  bag:()=>{nz(3000,800,.7,.06,.22);tone(95,.12,.22,'sine',.12);nz(400,200,1,.05,.15,.12,'lowpass')},
-  toggle:()=>{on=!on;try{localStorage.setItem('amf-snd',on?'1':'0')}catch(e){}paint();if(on){ac();tone(1400,.04,.06,'triangle');tone(2100,.03,.08,'triangle',.06)}}
+  click:()=>{},
+  clink:()=>{const n=performance.now();if(n-last<190)return;last=n;play(rnd(['cloth1','cloth2','cloth3','cloth4']),.28,jit())},
+  swish:(up=true)=>{if(up){play('handleSmallLeather',.45,jit());play('cloth2',.3,jit(),.04)}else play('cloth3',.35,jit())},
+  rustle:()=>{play('cloth1',.25,1.05)},
+  bag:()=>{play('dropLeather',.55,jit())},
+  toggle:()=>{on=!on;try{localStorage.setItem('amf-snd',on?'1':'0')}catch(e){}paint();if(on){ac();setTimeout(()=>play('cloth2',.35),120)}}
  };
  btn.addEventListener('click',e=>{e.stopPropagation();api.toggle()});
- // generic button/link click tick
- document.addEventListener('click',e=>{const el=e.target.closest('button,a,.card,summary');if(!el||el.id==='snd'||el.closest('#rlTrack')||el.id==='rfAdd'||el.id==='pma')return;api.click()},true);
  return api})();
 /* ===== BAG DROP ===== */
 function bagDrop(src,rect){
