@@ -1070,7 +1070,7 @@ const SFX=(()=>{let ctx=null,on=true;const bufs={},names=['cloth1','cloth2','clo
 /* ===== BAG DROP ===== */
 function bagDrop(src,rect,snd){
  const bb=$('bagBack'),bf=$('bagFront');
- if(RM||!rect){badge(true);return}
+ if(!rect||!rect.width){badge(true);return}
  const bh=220,fh=170,bottomGap=Math.max(30,innerHeight*.06);
  const bagTop=innerHeight-bottomGap-bh, frontTop=innerHeight-bottomGap-fh;
  [bb,bf].forEach(e=>{e.getAnimations().forEach(a=>a.cancel());e.style.opacity=1});
