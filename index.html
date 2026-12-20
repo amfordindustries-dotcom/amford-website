@@ -897,7 +897,7 @@ function mailLink(subj,body){return 'mailto:'+EMAIL+'?subject='+encodeURICompone
 function waLink(){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(`Hello AMFORD, I'd like to order:\nPiece: ${curP.n} (${ptxt(curP.p)})\nSize: ${curS}\nQuantity: 1`)}
 let fromEl=null;
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function openP(n,src){curP=P.find(x=>x.n===n);if(!curP)return;SFX.swish(true);fromEl=src||null;$('pmi').src='img/'+curP.i+'.jpg?v='+V;$('pmi').alt=curP.n;$('pmc').textContent=curP.c.toUpperCase();$('pmn').textContent=curP.n;$('pmp').innerHTML=priceHTML(curP.p);$('pml').textContent=curP.l;
+function openP(n,src){curP=P.find(x=>x.n===n);if(!curP)return;fromEl=src||null;$('pmi').src='img/'+curP.i+'.jpg?v='+V;$('pmi').alt=curP.n;$('pmc').textContent=curP.c.toUpperCase();$('pmn').textContent=curP.n;$('pmp').innerHTML=priceHTML(curP.p);$('pml').textContent=curP.l;
  $('pms').innerHTML=sizes.map(z=>`<button class="${z===curS?'on':''}">${z}</button>`).join('');$('pmw').href=waLink();$('pme').href=mailLink('Order: '+curP.n,orderText()+'\nName:\nCountry:\nDelivery address:');
  const box=$('pmb');pm.classList.add('on');document.body.style.overflow='hidden';box.scrollTop=0;
  if(fromEl&&!RM){const f=fromEl.getBoundingClientRect(),t=box.getBoundingClientRect();box.classList.remove('fly');box.style.transform=`translate(${f.left-t.left}px,${f.top-t.top}px) scale(${f.width/t.width},${f.height/t.height})`;box.offsetWidth;box.classList.add('fly');box.style.transform='none'}
@@ -1046,7 +1046,7 @@ const SFX=(()=>{let ctx=null,on=true;const bufs={},names=['cloth1','cloth2','clo
  let last=0;
  const api={
   click:()=>{},
-  clink:()=>{const n=performance.now();if(n-last<190)return;last=n;play(rnd(['cloth1','cloth2','cloth3','cloth4']),.28,jit())},
+  clink:()=>{},
   swish:(up=true)=>{if(up){play('handleSmallLeather',.45,jit());play('cloth2',.3,jit(),.04)}else play('cloth3',.35,jit())},
   rustle:()=>{play('cloth1',.25,1.05)},
   bag:()=>{play('dropLeather',.55,jit())},
@@ -1055,7 +1055,7 @@ const SFX=(()=>{let ctx=null,on=true;const bufs={},names=['cloth1','cloth2','clo
  btn.addEventListener('click',e=>{e.stopPropagation();api.toggle()});
  return api})();
 /* ===== BAG DROP ===== */
-function bagDrop(src,rect){
+function bagDrop(src,rect,snd){
  const bb=$('bagBack'),bf=$('bagFront');
  if(RM||!rect){badge(true);return}
  const bh=220,fh=170,bottomGap=Math.max(30,innerHeight*.06);
@@ -1063,13 +1063,13 @@ function bagDrop(src,rect){
  [bb,bf].forEach(e=>{e.getAnimations().forEach(a=>a.cancel());e.style.opacity=1});
  const rise=[{transform:'translateY(0)'},{transform:`translateY(${-(260+bottomGap)}px)`}];
  const o={duration:550,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'};
- bb.animate(rise,o);bf.animate(rise,o);SFX.rustle();
+ bb.animate(rise,o);bf.animate(rise,o);if(snd)SFX.rustle();
  const fl=document.createElement('img');fl.src=src;fl.className='bagfly';document.body.append(fl);
  const tw=130,th=tw*rect.height/rect.width;
  fl.style.left=rect.left+'px';fl.style.top=rect.top+'px';fl.style.width=rect.width+'px';fl.style.height=rect.height+'px';
  const tx=innerWidth/2-tw/2-rect.left, ty=bagTop-th*.55-rect.top, sc=tw/rect.width;
  fl.animate([{transform:'none'},{transform:`translate(${tx}px,${ty-60}px) scale(${sc})`,offset:.75},{transform:`translate(${tx}px,${ty}px) scale(${sc})`}],{duration:900,delay:200,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'})
- .onfinish=()=>{fl.animate([{transform:`translate(${tx}px,${ty}px) scale(${sc})`},{transform:`translate(${tx}px,${ty+th*.9}px) scale(${sc*.9})`}],{duration:420,easing:'cubic-bezier(.6,0,.9,.4)',fill:'forwards'}).onfinish=()=>{fl.remove();badge(true);SFX.bag();
+ .onfinish=()=>{fl.animate([{transform:`translate(${tx}px,${ty}px) scale(${sc})`},{transform:`translate(${tx}px,${ty+th*.9}px) scale(${sc*.9})`}],{duration:420,easing:'cubic-bezier(.6,0,.9,.4)',fill:'forwards'}).onfinish=()=>{fl.remove();badge(true);if(snd)SFX.bag();
    const sq=[{transform:`translateY(${-(260+bottomGap)}px)`},{transform:`translateY(${-(260+bottomGap)+10}px) scaleY(.96)`,offset:.3},{transform:`translateY(${-(260+bottomGap)}px)`,offset:.55},{transform:'translateY(0)'}];
    const o2={duration:1100,delay:150,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'};bb.animate(sq,o2);bf.animate(sq,o2).onfinish=()=>{bb.style.opacity=0;bf.style.opacity=0}}};
 }
@@ -1110,7 +1110,7 @@ function bagDrop(src,rect){
  $('rfBack').addEventListener('click',close);
  addEventListener('keydown',e=>{if(e.key==='Escape'&&fc.classList.contains('on'))close()});
  $('rfAdd').addEventListener('click',()=>{const q=parseInt($('rfQv').value)||1,x=P[ci],img=$('rfImg'),r=img.getBoundingClientRect();
-  addC(x.n,cs2,q);badge();bagDrop(img.src,r);img.style.visibility='hidden';toast('ADDED TO BAG ✓');
+  addC(x.n,cs2,q);badge();bagDrop(img.src,r,true);img.style.visibility='hidden';toast('ADDED TO BAG ✓');
   setTimeout(()=>{img.style.visibility='';fc.classList.remove('on');fc.setAttribute('aria-hidden','true');rail.classList.remove('dim');srcEl.classList.remove('taken');document.body.style.overflow='';ci=-1},1300)});
 })();
 
