@@ -1044,7 +1044,9 @@ const SFX=(()=>{let ctx=null,on=true,noise=null;try{on=localStorage.getItem('amf
  let lastClink=0;
  const api={
   click:()=>{tone(1900,.035,.035,'triangle')},
-  clink:()=>{const n=performance.now();if(n-lastClink<110)return;lastClink=n;const v=.9+Math.random()*.25;tone(2650*v,.022,.22);tone(3980*v,.012,.16,'sine',.005);tone(1320*v,.01,.12,'sine',.01)},
+  clink:()=>{const n=performance.now();if(n-lastClink<120)return;lastClink=n;
+   const hit=(d)=>{const v=.85+Math.random()*.3;nz(2400*v,1800*v,2.2,.05,.028,d);tone(780*v,.018,.035,'triangle',d);tone(1560*v,.006,.02,'triangle',d)};
+   hit(0);if(Math.random()<.6)hit(.045+Math.random()*.035)},
   swish:(up=true)=>{nz(up?500:2200,up?2600:500,1.1,.07,.32)},
   rustle:()=>{nz(1800,900,.8,.05,.18);nz(2600,1400,.8,.04,.16,.09)},
   bag:()=>{nz(3000,800,.7,.06,.22);tone(95,.12,.22,'sine',.12);nz(400,200,1,.05,.15,.12,'lowpass')},
